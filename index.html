@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6d5dfc">
+    <title>Ruscha Qadam</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">Р</div>
+                <div>
+                    <strong>Ruscha Qadam</strong>
+                    <span>Har kuni bir gap oldinga</span>
+                </div>
+            </div>
+
+            <nav class="nav" aria-label="Asosiy menyu">
+                <button class="nav-item active" data-view="game">
+                    <span>🎮</span> O‘yin
+                </button>
+                <button class="nav-item" data-view="words">
+                    <span>📚</span> So‘zlar
+                </button>
+                <button class="nav-item" data-view="wallet">
+                    <span>💰</span> Quticha
+                </button>
+            </nav>
+
+            <div class="wallet-mini">
+                <span>Qutichada</span>
+                <strong id="sidebarBalance">0 so‘m</strong>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Bugungi o‘rganish</p>
+                    <h1 id="pageTitle">So‘zlarni ayting</h1>
+                </div>
+                <button class="sound-toggle" id="soundToggle" type="button" aria-label="Ovozlarni o‘chirish">
+                    <span id="soundIcon">🔊</span>
+                </button>
+            </header>
+
+            <section class="view active" id="gameView">
+                <div class="stage-row" id="stageTabs"></div>
+
+                <article class="game-card">
+                    <div class="game-card-head">
+                        <div>
+                            <span class="stage-label" id="stageLabel">1-bosqich</span>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                        <div class="counter"><strong id="wordCounter">1</strong> / 20</div>
+                    </div>
+
+                    <div class="word-area">
+                        <div class="word-orb" id="wordOrb">📖</div>
+                        <p>Ushbu so‘zning ruscha talaffuzini ayting:</p>
+                        <h2 id="uzbekWord">Suv</h2>
+                        <span class="attempt-status" id="attemptStatus">Tayyor</span>
+                    </div>
+
+                    <div class="game-actions">
+                        <button class="secondary-button" id="listenButton" type="button">
+                            🔊 Ruscha variantini eshitish
+                        </button>
+                        <button class="reveal-button" id="revealButton" type="button">
+                            Yod oldim
+                        </button>
+                        <button class="correct-button" id="correctButton" type="button" hidden>
+                            ✓ To‘g‘ri aytdim
+                        </button>
+                    </div>
+
+                    <button class="mic-button" id="micButton" type="button">
+                        <span class="mic-icon">🎙️</span>
+                        <strong id="micLabel">Ayting</strong>
+                    </button>
+                    <button class="mic-test-button" id="micTestButton" type="button">
+                        Mikrofonni tekshirish
+                    </button>
+                </article>
+            </section>
+
+            <section class="view" id="wordsView">
+                <div class="view-heading">
+                    <div>
+                        <p class="eyebrow">O‘quv lug‘ati</p>
+                        <h2>Barcha bosqichlar</h2>
+                    </div>
+                    <select id="wordStageSelect" aria-label="Bosqich tanlash"></select>
+                </div>
+                <div class="word-list" id="wordList"></div>
+            </section>
+
+            <section class="view" id="walletView">
+                <div class="wallet-grid">
+                    <article class="balance-card">
+                        <p>Jami jamg‘arma</p>
+                        <strong id="walletBalance">0 so‘m</strong>
+                        <div class="wallet-progress">
+                            <div id="walletProgress"></div>
+                        </div>
+                        <span id="walletHint">50 000 so‘mga kartaga o‘tkazish mumkin</span>
+                        <button class="withdraw-button" id="withdrawButton" type="button">
+                            Kartaga o‘tkazish
+                        </button>
+                    </article>
+
+                    <article class="stats-card">
+                        <h3>Natijalaringiz</h3>
+                        <div class="stat-row">
+                            <span>O‘tilgan bosqichlar</span>
+                            <strong id="completedStages">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>O‘rganilgan so‘zlar</span>
+                            <strong id="learnedWords">0</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span>To‘liq urinishlar</span>
+                            <strong id="earningRuns">0</strong>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="modal" id="registrationModal">
+        <form method="dialog" id="registrationForm">
+            <button class="modal-close" value="cancel" aria-label="Yopish">×</button>
+            <div class="modal-icon">🎓</div>
+            <h2>Ro‘yxatdan o‘tish</h2>
+            <p>3-bosqich ochildi. Pulni o‘tkazish uchun karta ma’lumotlarini tekshirish kerak.</p>
+            <label>
+                Ism familiya
+                <input type="text" id="fullName" minlength="3" required placeholder="Masalan: Aziz Karimov">
+            </label>
+            <label>
+                Karta raqami
+                <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" required placeholder="8600 0000 0000 0000">
+            </label>
+            <p class="demo-note">Demo rejim: karta ma’lumotlari faqat ushbu qurilmada saqlanadi va yuborilmaydi.</p>
+            <button class="primary-button" type="submit">Ro‘yxatdan o‘tish</button>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="resultModal">
+        <div class="result-content">
+            <div class="modal-icon" id="resultIcon">🏆</div>
+            <h2 id="resultTitle">Ajoyib!</h2>
+            <p id="resultText"></p>
+            <button class="primary-button" id="resultButton" type="button">Davom etish</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
