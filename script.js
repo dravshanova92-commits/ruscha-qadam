@@ -147,7 +147,8 @@ function setStatus(text, type = "") {
 
 function normalize(text) {
     return text.toLowerCase()
-        .replace(/[.,!?;:"'`]/g, "")
+        .replace(/ё/g, "е")
+        .replace(/[.,!?;:"'`()\[\]{}]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 }
@@ -168,10 +169,18 @@ function levenshtein(a, b) {
 }
 
 function isSpokenMatch(spoken, expected) {
-    if (spoken.includes(expected) || expected.includes(spoken)) return true;
-    const distance = levenshtein(spoken, expected);
-    const allowed = expected.length <= 5 ? 1 : 2;
-    return distance <= allowed;
+    if (!spoken || !expected) return false;
+    const words = spoken.split(" ");
+    return words.some((word) => {
+        if (
+            word === expected
+            || word.includes(expected)
+            || (word.length >= expected.length - 1 && expected.includes(word))
+        ) return true;
+        const distance = levenshtein(word, expected);
+        const allowed = expected.length <= 5 ? 1 : Math.min(3, Math.floor(expected.length * 0.3));
+        return distance <= allowed;
+    });
 }
 
 function speakRussian() {
@@ -230,6 +239,7 @@ async function startListening() {
     }
 
     let resultReceived = false;
+    let wordResolved = false;
     let listeningTimer = null;
 
     recognition.onstart = () => {
@@ -247,22 +257,31 @@ async function startListening() {
 
     recognition.onresult = (event) => {
         const lastResult = event.results[event.results.length - 1];
+        const lastTranscript = normalize(lastResult[0].transcript);
         if (!lastResult.isFinal) {
-            setStatus(`Eshitilyapti: ${normalize(lastResult[0].transcript)}...`, "listening");
+            setStatus(`Eshitilyapti: ${lastTranscript}...`, "listening");
             return;
         }
         resultReceived = true;
         clearTimeout(listeningTimer);
         const spokenOptions = [];
-        for (let i = 0; i < event.results[0].length; i++) {
-            spokenOptions.push(normalize(event.results[i].transcript));
+        for (let resultIndex = event.resultIndex; resultIndex < event.results.length; resultIndex++) {
+            const result = event.results[resultIndex];
+            if (!result.isFinal) continue;
+            for (let alternativeIndex = 0; alternativeIndex < result.length; alternativeIndex++) {
+                spokenOptions.push(normalize(result[alternativeIndex].transcript));
+            }
         }
         const [, russian] = stages[state.activeStage][wordIndex];
         const expected = normalize(russian);
         if (spokenOptions.some((spoken) => isSpokenMatch(spoken, expected))) {
+            if (wordResolved) return;
+            wordResolved = true;
             handleCorrect();
         } else {
-            handleWrong();
+            setStatus(`Eshitildi: “${lastTranscript}”. Qayta ayting`, "error");
+            stageInRunMistake = true;
+            $("#correctButton").hidden = false;
         }
     };
 
@@ -320,7 +339,7 @@ function handleCorrect() {
         } else {
             finishStage();
         }
-    }, 650);
+    }, 300);
 }
 
 function handleWrong() {
