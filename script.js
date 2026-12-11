@@ -50,6 +50,7 @@ let stageInRunMistake = false;
 let recognition = null;
 let recognizing = false;
 let autoListenAfterCurrent = false;
+let gameStarted = false;
 let micTestStream = null;
 
 const $ = (selector) => document.querySelector(selector);
@@ -134,16 +135,22 @@ function renderWord() {
     $("#wordCounter").textContent = wordIndex + 1;
     $("#stageLabel").textContent = `${state.activeStage + 1}-bosqich`;
     $("#progressFill").style.width = `${((wordIndex + 1) / 20) * 100}%`;
+    $("#revealButton").hidden = true;
     $("#correctButton").hidden = true;
     setStatus("Tayyor");
     $("#micButton").classList.remove("listening");
-    $("#micLabel").textContent = "Ayting";
+    $("#micLabel").textContent = gameStarted ? "Qayta tinglash" : "O‘yinni boshlash";
 }
 
 function setStatus(text, type = "") {
     const status = $("#attemptStatus");
     status.textContent = text;
     status.className = `attempt-status${type ? ` ${type}` : ""}`;
+}
+
+function showRecoveryButtons() {
+    $("#revealButton").hidden = false;
+    $("#correctButton").hidden = false;
 }
 
 function normalize(text) {
@@ -210,7 +217,7 @@ async function startListening() {
     if (!window.isSecureContext) {
         setStatus("Telefon uchun HTTPS sayt kerak. GitHub Pages yoki HTTPS hostingdan oching.", "error");
         stageInRunMistake = true;
-        $("#correctButton").hidden = false;
+        showRecoveryButtons();
         showToast("Bu LAN adresida mikrofon ishlamasligi mumkin");
         return;
     }
@@ -227,7 +234,7 @@ async function startListening() {
             };
             setStatus(messages[error.name] || `Mikrofon xatosi: ${error.name}`, "error");
             stageInRunMistake = true;
-            $("#correctButton").hidden = false;
+            showRecoveryButtons();
             return;
         }
     }
@@ -236,6 +243,7 @@ async function startListening() {
     if (!recognition) {
         setStatus("Brauzer ovozni tanimaydi. Google Chrome ishlating.", "error");
         showToast("Ovoz tanish uchun Chrome yoki Edge kerak");
+        showRecoveryButtons();
         return;
     }
 
@@ -251,6 +259,8 @@ async function startListening() {
         listeningTimer = setTimeout(() => {
             if (!resultReceived) {
                 setStatus("Eshitilmadi. Mikrofon ruxsatini tekshirib, qayta ayting", "error");
+                stageInRunMistake = true;
+                showRecoveryButtons();
                 recognition.stop();
             }
         }, 8000);
@@ -282,7 +292,7 @@ async function startListening() {
         } else {
             setStatus(`Eshitildi: “${lastTranscript}”. Qayta ayting`, "error");
             stageInRunMistake = true;
-            $("#correctButton").hidden = false;
+            showRecoveryButtons();
         }
     };
 
@@ -297,7 +307,7 @@ async function startListening() {
         };
         setStatus(messages[event.error] || "Eshitilmadi. Qayta ayting", "error");
         stageInRunMistake = true;
-        $("#correctButton").hidden = false;
+        showRecoveryButtons();
     };
 
     recognition.onnomatch = () => {
@@ -305,14 +315,14 @@ async function startListening() {
         resultReceived = true;
         stageInRunMistake = true;
         setStatus("So‘z tushunilmadi. Qayta ayting yoki to‘g‘ri variantni tinglang", "error");
-        $("#correctButton").hidden = false;
+        showRecoveryButtons();
     };
 
     recognition.onend = () => {
         clearTimeout(listeningTimer);
         recognizing = false;
         $("#micButton").classList.remove("listening");
-        $("#micLabel").textContent = "Ayting";
+        $("#micLabel").textContent = gameStarted ? "Qayta tinglash" : "O‘yinni boshlash";
         if (autoListenAfterCurrent) {
             autoListenAfterCurrent = false;
             startListening();
@@ -321,7 +331,7 @@ async function startListening() {
         if (!resultReceived) {
             setStatus("Eshitilmadi. Mikrofonni tekshirib, qayta ayting", "error");
             stageInRunMistake = true;
-            $("#correctButton").hidden = false;
+            showRecoveryButtons();
         }
     };
 
@@ -334,6 +344,8 @@ async function startListening() {
 
 function handleCorrect() {
     setStatus("Juda yaxshi! ✓", "success");
+    $("#revealButton").hidden = true;
+    $("#correctButton").hidden = true;
     const wordKey = `${state.activeStage}-${wordIndex}`;
     if (!state.learned.includes(wordKey)) state.learned.push(wordKey);
     saveState();
@@ -355,15 +367,15 @@ function handleCorrect() {
 
 function handleWrong() {
     stageInRunMistake = true;
-    setStatus("Hali to‘g‘ri emas. “Yod oldim” ni bosing.", "error");
-    $("#correctButton").hidden = false;
+    setStatus("To‘g‘ri chiqmadimi? Quyidagi tugmalardan foydalaning.", "error");
+    showRecoveryButtons();
 }
 
 function revealAnswer() {
     const [, russian] = stages[state.activeStage][wordIndex];
     stageInRunMistake = true;
     setStatus(`To‘g‘ri variant: ${russian}`, "error");
-    $("#correctButton").hidden = false;
+    showRecoveryButtons();
     speakRussian();
 }
 
@@ -411,7 +423,7 @@ async function testMicrophone() {
             if (detectedLevel <= 8) {
                 setStatus("Mikrofon ovozni qabul qilmadi. Windows va brauzer qurilmasini tekshiring", "error");
                 stageInRunMistake = true;
-                $("#correctButton").hidden = false;
+                showRecoveryButtons();
             }
             micTestStream.getTracks().forEach((track) => track.stop());
             micTestStream = null;
@@ -425,7 +437,7 @@ async function testMicrophone() {
             SecurityError: "HTTPS yoki localhost orqali oching"
         };
         setStatus(messages[error.name] || `Mikrofon xatosi: ${error.name}`, "error");
-        $("#correctButton").hidden = false;
+        showRecoveryButtons();
     }
 }
 
@@ -549,7 +561,10 @@ function requestWithdrawal() {
 document.querySelectorAll(".nav-item").forEach((button) => {
     button.addEventListener("click", () => switchView(button.dataset.view));
 });
-$("#micButton").addEventListener("click", startListening);
+$("#micButton").addEventListener("click", () => {
+    gameStarted = true;
+    startListening();
+});
 $("#micTestButton").addEventListener("click", testMicrophone);
 $("#listenButton").addEventListener("click", speakRussian);
 $("#revealButton").addEventListener("click", revealAnswer);
