@@ -49,6 +49,7 @@ let wordIndex = 0;
 let stageInRunMistake = false;
 let recognition = null;
 let recognizing = false;
+let autoListenAfterCurrent = false;
 let micTestStream = null;
 
 const $ = (selector) => document.querySelector(selector);
@@ -312,6 +313,11 @@ async function startListening() {
         recognizing = false;
         $("#micButton").classList.remove("listening");
         $("#micLabel").textContent = "Ayting";
+        if (autoListenAfterCurrent) {
+            autoListenAfterCurrent = false;
+            startListening();
+            return;
+        }
         if (!resultReceived) {
             setStatus("Eshitilmadi. Mikrofonni tekshirib, qayta ayting", "error");
             stageInRunMistake = true;
@@ -336,6 +342,11 @@ function handleCorrect() {
         if (wordIndex < stages[state.activeStage].length - 1) {
             wordIndex++;
             renderWord();
+            autoListenAfterCurrent = true;
+            if (!recognizing) {
+                autoListenAfterCurrent = false;
+                startListening();
+            }
         } else {
             finishStage();
         }
