@@ -192,12 +192,48 @@ function isSpokenMatch(spoken, expected) {
 }
 
 function speakRussian() {
-    if (!state.sound || !("speechSynthesis" in window)) return;
+    speakRussianText(stages[state.activeStage][wordIndex][1]);
+}
+
+function getRussianVoice() {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find((voice) => /^ru([-_]|$)/i.test(voice.lang))
+        || voices.find((voice) => /russian/i.test(voice.name));
+}
+
+function speakRussianText(text) {
+    if (!state.sound) {
+        showToast("Ovoz o‘chirilgan. Yuqoridagi 🔇 belgini bosing.");
+        return;
+    }
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        showToast("Bu brauzer ruscha ovoz chiqarishni qo‘llamaydi.");
+        setStatus("Chrome yoki Edge brauzerini ishlating.", "error");
+        return;
+    }
+
+    window.speechSynthesis.resume();
     window.speechSynthesis.cancel();
-    const [, russian] = stages[state.activeStage][wordIndex];
-    const utterance = new SpeechSynthesisUtterance(russian);
+    const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "ru-RU";
     utterance.rate = 0.82;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    const voice = getRussianVoice();
+    if (voice) utterance.voice = voice;
+
+    utterance.onerror = (event) => {
+        const reason = event.error || "unknown";
+        if (reason === "synthesis-unavailable" || reason === "voice-unavailable") {
+            showToast("Telefonda ruscha TTS ovozi o‘rnatilmagan.");
+            setStatus("Ruscha ovozni tinglash uchun telefoningizga ruscha ovoz qo‘shing.", "error");
+        } else if (reason !== "canceled" && reason !== "interrupted") {
+            showToast("Ruscha ovoz chiqarilmadi.");
+        }
+    };
+
     window.speechSynthesis.speak(utterance);
 }
 
@@ -503,12 +539,7 @@ function renderWords() {
             <button class="mini-sound" type="button" aria-label="${russian} ni tinglash">🔊</button>
         `;
         row.querySelector("button").addEventListener("click", () => {
-            if (!("speechSynthesis" in window)) return;
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(russian);
-            utterance.lang = "ru-RU";
-            utterance.rate = 0.82;
-            window.speechSynthesis.speak(utterance);
+            speakRussianText(russian);
         });
         list.appendChild(row);
     });
