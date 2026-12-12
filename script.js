@@ -221,6 +221,27 @@ async function startListening() {
         showToast("Bu LAN adresida mikrofon ishlamasligi mumkin");
         return;
     }
+    if (navigator.mediaDevices?.getUserMedia) {
+        try {
+            if (micTestStream) {
+                micTestStream.getTracks().forEach((track) => track.stop());
+            }
+            micTestStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            micTestStream.getTracks().forEach((track) => track.stop());
+            micTestStream = null;
+        } catch (error) {
+            const messages = {
+                NotAllowedError: "Mikrofon ruxsati berilmagan. Xabarni tasdiqlab, yana bosing.",
+                NotFoundError: "Mikrofon topilmadi.",
+                NotReadableError: "Mikrofon boshqa dastur yoki qo‘ng‘iroq tomonidan band.",
+                SecurityError: "Ovoz olish uchun HTTPS manzil kerak."
+            };
+            setStatus(messages[error.name] || `Mikrofon xatosi: ${error.name}`, "error");
+            stageInRunMistake = true;
+            showRecoveryButtons();
+            return;
+        }
+    }
     if (!recognition) {
         recognition = setupRecognition();
     }
