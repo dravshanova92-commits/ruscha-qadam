@@ -39,14 +39,16 @@ Telefon va kompyuter bitta Wi‑Fi tarmog‘ida bo‘lishi kerak.
 node server.js
 ```
 
-Keyin telefonda `https://192.168.23.7:8000` manzilini oching.
+Server terminalida chiqarilgan joriy `https://<kompyuter-IP-manzili>:8000` adresini telefonda oching.
+`192.168.23.7` eski manzil bo‘lib, kompyuter yoki Wi‑Fi o‘zgarganda ishlamay qoladi.
+Xizmatni to‘xtatib, qayta ishga tushirganda server terminalida yangi IP chiqadi.
 
 Telefon brauzerida ovoz tanish odatda faqat **HTTPS** saytida ishlaydi.
 
 1. Kompyuterda `rootCA.pem` faylini telefonning Saqlangan fayllariga o‘tkazing.
 2. Android’da `Sozlamalar > Xavfsizlik > Sertifikatni o‘rnatish > CA sertifikati` bo‘limini oching.
 3. `rootCA.pem` faylini tanlab, o‘rnating.
-4. Telefon brauzerida `https://192.168.23.7:8000` manzilini oching.
+4. Telefon brauzerida server terminalida ko‘rsatilgan joriy HTTPS adresini oching.
 5. Xavfsiz bog‘lanishni tasdiqlang va mikrofon ruxsatini bering.
 
 Doimiy ochiq hosting uchun GitHub Pages’dan foydalanish tavsiya qilinadi.

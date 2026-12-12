@@ -2,10 +2,18 @@ const http = require("http");
 const https = require("https");
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 
 const port = Number(process.env.PORT || 8000);
 const host = "0.0.0.0";
 const root = __dirname;
+
+function getLanIpv4Addresses() {
+    return Object.values(os.networkInterfaces())
+        .flat()
+        .filter((network) => network && network.family === "IPv4" && !network.internal)
+        .map((network) => network.address);
+}
 
 const contentTypes = {
     ".html": "text/html; charset=utf-8",
@@ -48,7 +56,14 @@ if (fs.existsSync(certPath) && fs.existsSync(keyPath)) {
         key: fs.readFileSync(keyPath)
     }, handleRequest).listen(port, host, () => {
         console.log(`HTTPS lokal serveri: https://localhost:${port}`);
-        console.log(`Telefon manzili: https://192.168.23.7:${port}`);
+        const addresses = getLanIpv4Addresses();
+        if (addresses.length) {
+            addresses.forEach((address) => {
+                console.log(`Telefon manzili: https://${address}:${port}`);
+            });
+        } else {
+            console.log("Wi-Fi yoki Ethernet tarmog‘iga ulanmagan.");
+        }
     });
 } else {
     http.createServer(handleRequest).listen(port, host, () => {

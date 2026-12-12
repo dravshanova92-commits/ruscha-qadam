@@ -221,25 +221,9 @@ async function startListening() {
         showToast("Bu LAN adresida mikrofon ishlamasligi mumkin");
         return;
     }
-    if (navigator.mediaDevices?.getUserMedia) {
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            stream.getTracks().forEach((track) => track.stop());
-        } catch (error) {
-            const messages = {
-                NotAllowedError: "Mikrofon ruxsati berilmagan. Manzil satridan mikrofon belgisini yoqing.",
-                NotFoundError: "Naushnik mikrofoni topilmadi. Windows ovoz sozlamalarini tekshiring.",
-                NotReadableError: "Mikrofon boshqa dastur tomonidan ishlatilmoqda.",
-                SecurityError: "Ovoz olish uchun HTTPS yoki localhost ishlatish kerak."
-            };
-            setStatus(messages[error.name] || `Mikrofon xatosi: ${error.name}`, "error");
-            stageInRunMistake = true;
-            showRecoveryButtons();
-            return;
-        }
+    if (!recognition) {
+        recognition = setupRecognition();
     }
-
-    recognition = setupRecognition();
     if (!recognition) {
         setStatus("Brauzer ovozni tanimaydi. Google Chrome ishlating.", "error");
         showToast("Ovoz tanish uchun Chrome yoki Edge kerak");
@@ -302,7 +286,7 @@ async function startListening() {
             "not-allowed": "Mikrofon ruxsati berilmagan",
             "service-not-allowed": "Brauzer ovoz xizmatini bloklagan",
             "no-speech": "Ovoz eshitilmadi",
-            "audio-capture": "Mikrofon topilmadi",
+            "audio-capture": "Mikrofon band yoki topilmadi. Qo‘ng‘iroq, ovoz yozish va boshqa mikrofon dasturlarini yopib, qayta urinib ko‘ring.",
             "network": "Ovoz tanish uchun internet kerak"
         };
         setStatus(messages[event.error] || "Eshitilmadi. Qayta ayting", "error");
@@ -386,12 +370,13 @@ async function testMicrophone() {
         return;
     }
     if (!navigator.mediaDevices?.getUserMedia) {
-        setStatus("Bu brauzer mikrofon testini qo‘llamaydi", "error");
+        setStatus("Bu brauzer mikrofon testini qo‘llamaydi. Chrome yoki Edge ishlating.", "error");
         return;
     }
 
     if (micTestStream) {
         micTestStream.getTracks().forEach((track) => track.stop());
+        micTestStream = null;
     }
 
     try {
@@ -431,10 +416,10 @@ async function testMicrophone() {
         }, 5000);
     } catch (error) {
         const messages = {
-            NotAllowedError: "Mikrofon ruxsati berilmagan",
-            NotFoundError: "Naushnik mikrofoni topilmadi",
-            NotReadableError: "Mikrofon boshqa dastur tomonidan ishlatilmoqda",
-            SecurityError: "HTTPS yoki localhost orqali oching"
+            NotAllowedError: "Mikrofon ruxsati berilmagan. Brauzer sozlamalarida Mikrofonni yoqing.",
+            NotFoundError: "Mikrofon topilmadi. Telefon mikrofonini tekshiring.",
+            NotReadableError: "Mikrofon band. Qo‘ng‘iroq, ovoz yozish, diktafon va boshqa mikrofon ishlatadigan dasturlarni yopib, qayta urinib ko‘ring.",
+            SecurityError: "HTTPS yoki localhost orqali oching."
         };
         setStatus(messages[error.name] || `Mikrofon xatosi: ${error.name}`, "error");
         showRecoveryButtons();
