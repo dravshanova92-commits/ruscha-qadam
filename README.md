@@ -81,5 +81,6 @@ ngrok http https://127.0.0.1:8000 --domain=nomingiz.ngrok.app
 - Mikrofon uchun HTTPS yoki `localhost` zarur.
 - 15 ta o‘quv bosqichi mavjud. Har bir keyingi bosqichda so‘zlar soni ortib boradi: 20 dan 48 tagacha.
 - Xatosiz yakunlangan har bir bosqich uchun 10 000 so‘m qo‘shiladi.
+- GitHub Pages HTTPS manzilidan Chrome yoki Edge orqali ochib, brauzer menyusida **Ilovani o‘rnatish** yoki **Bosh ekranga qo‘shish**ni tanlang.
 - Quticha, o‘tilgan bosqichlar va ro‘yxat ma’lumotlari brauzerning `localStorage` xotirasida saqlanadi.
 - Bu demo versiya. Real karta to‘lovi, pul o‘tkazish yoki 100 000 so‘m ro‘yxat to‘lovi real bajarilmaydi.

@@ -24,6 +24,16 @@ body {
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 
+.install-button {
+    height: 42px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    padding: 0 14px;
+    font-weight: 800;
+}
+
 .app-shell {
     display: grid;
     grid-template-columns: 230px minmax(0, 1fr);

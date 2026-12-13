@@ -1,0 +1,19 @@
+{
+  "name": "Ruscha Qadam",
+  "short_name": "Ruscha Qadam",
+  "description": "Ruscha so‘zlarni ovoz orqali o‘rganish ilovasi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fc",
+  "theme_color": "#6d5dfc",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

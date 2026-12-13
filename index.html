@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#6d5dfc">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Ruscha Qadam">
+    <meta name="theme-color" content="#6d5dfc">
     <title>Ruscha Qadam</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,6 +51,9 @@
                 </div>
                 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Ovozlarni o‘chirish">
                     <span id="soundIcon">🔊</span>
+                </button>
+                <button class="install-button" id="installButton" type="button" hidden>
+                    Ilovani o‘rnatish
                 </button>
             </header>
 

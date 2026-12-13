@@ -854,3 +854,34 @@ refreshMicrophoneList(false);
 if (navigator.mediaDevices?.addEventListener) {
     navigator.mediaDevices.addEventListener("devicechange", () => refreshMicrophoneList(false));
 }
+
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    $("#installButton").hidden = false;
+});
+
+$("#installButton").addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+        showToast("Brauzer menyusidan “Bosh ekranga qo‘shish”ni tanlang");
+        return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    $("#installButton").hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    $("#installButton").hidden = true;
+    showToast("Ruscha Qadam ilovasi o‘rnatildi");
+});
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+    });
+}
