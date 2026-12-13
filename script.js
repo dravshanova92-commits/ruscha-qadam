@@ -174,7 +174,8 @@ stages.forEach((stage, index) => {
     }
 });
 
-const STAGE_REWARD = 10000;
+const STAGE_REWARD = 5000;
+const PAYMENT_AMOUNT = 100000;
 
 const defaultState = {
     balance: 0,
@@ -183,9 +184,7 @@ const defaultState = {
     learned: [],
     earningRuns: 0,
     sound: true,
-    registered: false,
-    cardLast4: "",
-    name: ""
+    paymentPaid: false
 };
 
 let state = loadState();
@@ -227,7 +226,8 @@ function showToast(message) {
 }
 
 function isStageUnlocked(stageIndex) {
-    return stageIndex === 0 || state.completedStages.includes(stageIndex - 1);
+    if (stageIndex <= 2) return stageIndex === 0 || state.completedStages.includes(stageIndex - 1);
+    return state.completedStages.includes(stageIndex - 1) && state.paymentPaid;
 }
 
 function renderStages() {
@@ -269,8 +269,8 @@ function openStage(index) {
     renderStages();
     renderWord();
 
-    if (index === 2 && !state.registered) {
-        setTimeout(() => $("#registrationModal").showModal(), 300);
+    if (index >= 3 && !state.paymentPaid) {
+        setTimeout(() => $("#paymentModal").showModal(), 300);
     }
 }
 
@@ -783,11 +783,6 @@ function requestWithdrawal() {
         showToast("Kartaga o‘tkazish uchun kamida 50 000 so‘m kerak");
         return;
     }
-    if (!state.registered) {
-        $("#registrationModal").showModal();
-        showToast("Avval karta ma’lumotlarini kiriting");
-        return;
-    }
     showToast(`Demo: ${formatMoney(state.balance)} to‘lovga tayyor. Real to‘lov uchun backend ulanmagan.`);
 }
 
@@ -815,25 +810,32 @@ $("#soundToggle").addEventListener("click", () => {
 });
 $("#wordStageSelect").addEventListener("change", renderWords);
 
-$("#registrationForm").addEventListener("submit", (event) => {
+$("#paymentForm").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const name = $("#fullName").value.trim();
-    const digits = $("#cardNumber").value.replace(/\D/g, "");
-    if (digits.length < 16) {
-        showToast("16 raqamli karta raqamini kiriting");
-        return;
-    }
-    state.registered = true;
-    state.name = name;
-    state.cardLast4 = digits.slice(-4);
-    saveState();
-    $("#registrationModal").close();
-    showToast(`Ro‘yxatdan o‘tildi: **** ${state.cardLast4}`);
-});
+    try {
+        const response = await fetch("/api/payment/create", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: PAYMENT_AMOUNT })
+        });
+        if (response.ok) {
+            const payment = await response.json();
+            if (payment.checkoutUrl) {
+                window.location.assign(payment.checkoutUrl);
+                return;
+            }
+        }
+    } catch {}
 
-$("#cardNumber").addEventListener("input", (event) => {
-    const digits = event.target.value.replace(/\D/g, "").slice(0, 16);
-    event.target.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    if (location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname === "10.30.151.7") {
+        state.paymentPaid = true;
+        saveState();
+        $("#paymentModal").close();
+        showToast("Demo to‘lov tasdiqlandi");
+        openStage(state.activeStage);
+    } else {
+        showToast("Real Payme backend hali ulangan emas");
+    }
 });
 
 $("#resultButton").addEventListener("click", () => {

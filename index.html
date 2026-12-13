@@ -153,22 +153,14 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <dialog class="modal" id="registrationModal">
-        <form method="dialog" id="registrationForm">
+    <dialog class="modal" id="paymentModal">
+        <form method="dialog" id="paymentForm">
             <button class="modal-close" value="cancel" aria-label="Yopish">×</button>
-            <div class="modal-icon">🎓</div>
-            <h2>Ro‘yxatdan o‘tish</h2>
-            <p>3-bosqich ochildi. Pulni o‘tkazish uchun karta ma’lumotlarini tekshirish kerak.</p>
-            <label>
-                Ism familiya
-                <input type="text" id="fullName" minlength="3" required placeholder="Masalan: Aziz Karimov">
-            </label>
-            <label>
-                Karta raqami
-                <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" required placeholder="8600 0000 0000 0000">
-            </label>
-            <p class="demo-note">Demo rejim: karta ma’lumotlari faqat ushbu qurilmada saqlanadi va yuborilmaydi.</p>
-            <button class="primary-button" type="submit">Ro‘yxatdan o‘tish</button>
+            <div class="modal-icon">💳</div>
+            <h2>4-bosqichni ochish</h2>
+            <p>Keyingi bosqichlar uchun bir martalik 100 000 so‘m Payme to‘lovi talab qilinadi.</p>
+            <p class="demo-note" id="paymentNotice">Haqiqiy karta ma’lumotlari ilovaga kiritilmaydi. To‘lov Payme xavfsiz sahifasida amalga oshiriladi.</p>
+            <button class="primary-button" id="paymeButton" type="submit">Payme orqali to‘lash</button>
         </form>
     </dialog>
 

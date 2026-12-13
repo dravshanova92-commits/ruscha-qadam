@@ -20,11 +20,74 @@ const contentTypes = {
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
     ".json": "application/json; charset=utf-8",
+    ".webmanifest": "application/manifest+json; charset=utf-8",
     ".svg": "image/svg+xml"
 };
 
+function sendJson(response, statusCode, payload) {
+    response.writeHead(statusCode, { "Content-Type": "application/json; charset=utf-8" });
+    response.end(JSON.stringify(payload));
+}
+
+function readJson(request) {
+    return new Promise((resolve, reject) => {
+        let body = "";
+        request.on("data", (chunk) => {
+            body += chunk;
+            if (body.length > 10000) reject(new Error("Request too large"));
+        });
+        request.on("end", () => {
+            try {
+                resolve(body ? JSON.parse(body) : {});
+            } catch {
+                reject(new Error("Invalid JSON"));
+            }
+        });
+    });
+}
+
 function handleRequest(request, response) {
     const requestPath = decodeURIComponent((request.url || "/").split("?")[0]);
+
+    if (request.method === "POST" && requestPath === "/api/payment/create") {
+        readJson(request).then((body) => {
+            const amount = Number(body.amount);
+            if (!Number.isFinite(amount) || amount < 100000) {
+                sendJson(response, 400, { error: "Invalid amount" });
+                return;
+            }
+
+            const merchantId = process.env.PAYME_MERCHANT_ID;
+            if (!merchantId) {
+                sendJson(response, 503, {
+                    error: "PAYME_MERCHANT_ID is not configured",
+                    demo: true
+                });
+                return;
+            }
+
+            const orderId = `rq-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+            const params = Buffer.from(
+                `m=${merchantId};ac.order_id=${orderId};a=${amount * 100};c=${encodeURIComponent(`${process.env.APP_URL || "https://localhost:8000"}/payment/result`)}`
+            ).toString("base64");
+            sendJson(response, 200, {
+                checkoutUrl: `https://checkout.paycom.uz/${params}`
+            });
+        }).catch((error) => sendJson(response, 400, { error: error.message }));
+        return;
+    }
+
+    if (request.method === "GET" && requestPath === "/api/payment/status") {
+        sendJson(response, 200, { paid: false, demo: true });
+        return;
+    }
+
+    if (requestPath === "/api/payme/callback") {
+        sendJson(response, 503, {
+            error: "Payme callback credentials and transaction validation are not configured"
+        });
+        return;
+    }
     const relativePath = requestPath === "/" ? "index.html" : requestPath.replace(/^\/+/, "");
     const filePath = path.resolve(root, relativePath);
 
