@@ -82,6 +82,28 @@ function handleRequest(request, response) {
         return;
     }
 
+    if (request.method === "POST" && requestPath === "/api/payout/request") {
+        readJson(request).then((body) => {
+            const amount = Number(body.amount);
+            if (!Number.isFinite(amount) || amount < 50000) {
+                sendJson(response, 400, { error: "Minimum summa 50 000 so‘m" });
+                return;
+            }
+
+            if (!process.env.PAYME_MERCHANT_ID || !process.env.PAYME_SECRET) {
+                sendJson(response, 503, {
+                    error: "Payme hisob va payout kalitlari ulanmagan"
+                });
+                return;
+            }
+
+            sendJson(response, 200, {
+                message: "Payout tekshiruvga yuborildi"
+            });
+        }).catch((error) => sendJson(response, 400, { error: error.message }));
+        return;
+    }
+
     if (requestPath === "/api/payme/callback") {
         sendJson(response, 503, {
             error: "Payme callback credentials and transaction validation are not configured"

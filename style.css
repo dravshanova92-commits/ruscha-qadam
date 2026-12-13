@@ -179,6 +179,11 @@ button { cursor: pointer; }
     font-weight: 800;
 }
 .withdraw-button { display: block; width: 100%; margin-top: 24px; }
+.withdraw-button:disabled {
+    background: #cfd2df;
+    color: #777b8f;
+    cursor: not-allowed;
+}
 .stats-card h3 { margin: 0 0 14px; }
 .stat-row { display: flex; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--line); }
 .stat-row span { color: var(--muted); }

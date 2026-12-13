@@ -748,6 +748,7 @@ function renderWallet() {
     $("#completedStages").textContent = state.completedStages.length;
     $("#learnedWords").textContent = state.learned.length;
     $("#earningRuns").textContent = state.earningRuns;
+    $("#withdrawButton").disabled = state.balance < 50000;
 
     if (state.balance >= 50000) {
         $("#walletHint").textContent = "Kartaga o‘tkazishga tayyor";
@@ -774,16 +775,27 @@ function renderAll() {
     renderWallet();
 }
 
-function requestWithdrawal() {
-    if (state.activeStage < 2) {
-        showToast("Kartaga o‘tkazish 3-bosqichdan keyin ochiladi");
-        return;
-    }
+async function requestWithdrawal() {
     if (state.balance < 50000) {
         showToast("Kartaga o‘tkazish uchun kamida 50 000 so‘m kerak");
         return;
     }
-    showToast(`Demo: ${formatMoney(state.balance)} to‘lovga tayyor. Real to‘lov uchun backend ulanmagan.`);
+
+    try {
+        const response = await fetch("/api/payout/request", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: state.balance })
+        });
+        const result = await response.json();
+        if (response.ok) {
+            showToast(result.message || "To‘lov so‘rovi yuborildi");
+            return;
+        }
+        showToast(result.error || "To‘lovni boshlash mumkin emas");
+    } catch {
+        showToast("Real to‘lov serveri ulanmagan");
+    }
 }
 
 document.querySelectorAll(".nav-item").forEach((button) => {
