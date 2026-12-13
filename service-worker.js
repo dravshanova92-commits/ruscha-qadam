@@ -1,10 +1,13 @@
-const CACHE_NAME = "ruscha-qadam-v1";
+const CACHE_NAME = "ruscha-qadam-v2";
 const APP_FILES = [
     "./",
     "./index.html",
     "./style.css",
     "./script.js",
     "./manifest.webmanifest",
+    "./icon-192.png",
+    "./icon-512.png",
+    "./apple-touch-icon.png",
     "./icon.svg"
 ];
 
