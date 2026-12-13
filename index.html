@@ -58,7 +58,7 @@
                                 <div class="progress-fill" id="progressFill"></div>
                             </div>
                         </div>
-                        <div class="counter"><strong id="wordCounter">1</strong> / 20</div>
+                        <div class="counter"><strong id="wordCounter">1</strong> / <span id="wordTotal">20</span></div>
                     </div>
 
                     <div class="word-area">
@@ -84,6 +84,12 @@
                         <span class="mic-icon">🎙️</span>
                         <strong id="micLabel">O‘yinni boshlash</strong>
                     </button>
+                    <label class="mic-select-label" for="micSelect">
+                        Mikrofon qurilmasi
+                        <select id="micSelect" aria-label="Mikrofon qurilmasi">
+                            <option value="">Avtomatik (brauzer tanlaydi)</option>
+                        </select>
+                    </label>
                     <button class="mic-test-button" id="micTestButton" type="button">
                         Mikrofonni tekshirish
                     </button>

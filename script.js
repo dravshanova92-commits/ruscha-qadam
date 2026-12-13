@@ -9,28 +9,172 @@ const stages = [
         ["Olma", "яблоко"], ["Sut", "молоко"], ["Choy", "чай"], ["Qahva", "кофе"], ["Tuz", "соль"],
         ["Shakar", "сахар"], ["Piyoz", "лук"], ["Kartoshka", "картошка"], ["Sabzi", "морковь"], ["Banan", "банан"],
         ["Uzum", "виноград"], ["Limon", "лимон"], ["Ko‘cha", "улица"], ["Avtobus", "автобус"], ["Mashina", "машина"],
-        ["Bekat", "остановка"], ["Bilet", "билет"], ["Jamoat", "общественный"], ["Bor", "есть"], ["Yo‘q", "нет"]
+        ["Bekat", "остановка"], ["Bilet", "билет"], ["Jamoat", "общественный"], ["Bor", "есть"], ["Yo‘q", "нет"],
+        ["Torta", "торт"], ["Shokolad", "шоколад"]
     ],
     [
         ["Bugun", "сегодня"], ["Erta", "завтра"], ["Kecha", "вчера"], ["Ertalab", "утром"], ["Kunduzi", "днём"],
         ["Kechqurun", "вечером"], ["Hozir", "сейчас"], ["Vaqt", "время"], ["Soat", "час"], ["Daqiqa", "минута"],
         ["Rang", "цвет"], ["Qizil", "красный"], ["Ko‘k", "синий"], ["Yashil", "зелёный"], ["Sariq", "жёлтый"],
-        ["Qora", "чёрный"], ["Oq", "белый"], ["Issiq", "теплый"], ["Sovuq", "холодный"], ["Katta", "большой"]
+        ["Qora", "чёрный"], ["Oq", "белый"], ["Issiq", "теплый"], ["Sovuq", "холодный"], ["Katta", "большой"],
+        ["Kichik", "маленький"], ["Uzun", "длинный"], ["Qisqa", "короткий"], ["Tez", "быстро"]
     ],
     [
         ["Qayerda", "где"], ["Nima", "что"], ["Kim", "кто"], ["Qachon", "когда"], ["Nega", "почему"],
         ["Qanday", "как"], ["Qancha", "сколько"], ["Chap", "левый"], ["O‘ng", "правый"], ["To‘g‘ri", "прямо"],
         ["Darvoz", "дверь"], ["Daryoz", "окно"], ["Stol", "стол"], ["Kursi", "стул"], ["Xona", "комната"],
-        ["Bino", "здание"], ["Kiyim", "одежда"], ["Shim", "брюки"], ["Ko‘ylak", "платье"], ["Poyabzal", "обувь"]
+        ["Bino", "здание"], ["Kiyim", "одежда"], ["Shim", "брюки"], ["Ko‘ylak", "платье"], ["Poyabzal", "обувь"],
+        ["Ko‘prik", "мост"], ["Maydon", "площадь"], ["Bosh", "голова"], ["Qo‘l", "рука"], ["Oyoq", "нога"], ["Oy", "луна"]
     ],
     [
         ["Sog‘", "здоровый"], ["Sog‘ay", "выздороветь"], ["Kasallik", "болезнь"], ["Shifokor", "врач"],
         ["Dori", "лекарство"], ["Kuyish", "жечь"], ["Aql", "ум"], ["Baxt", "счастье"], ["Muhabbat", "любовь"],
         ["Oilaviy", "семейный"], ["To‘y", "свадьба"], ["Ism", "имя"], ["Familiya", "фамилия"], ["Manzil", "адрес"],
         ["Telefon", "телефон"], ["Xabar", "сообщение"], ["Qiziqarli", "интересный"], ["Oson", "легкий"],
-        ["Qiyin", "трудный"], ["Umid", "надежда"]
+        ["Qiyin", "трудный"], ["Umid", "надежда"], ["Yurak", "сердце"], ["Tish", "зуб"], ["Burun", "нос"], ["Ko‘z", "глаз"],
+        ["Quloq", "ухо"], ["Qo‘rqish", "бояться"], ["Quvonch", "радость"], ["Tinchlik", "мир"]
+    ],
+    [
+        ["Nonvoy", "пекарь"], ["Shifokor", "врач"], ["O‘qituvchi", "учитель"], ["Haydovchi", "водитель"], ["Politsiya", "полиция"],
+        ["Do‘kon", "магазин"], ["Bozor", "рынок"], ["Narx", "цена"], ["Pul", "деньги"], ["Hamyon", "кошелек"],
+        ["Chek", "чек"], ["Pochta", "почта"], ["Bank", "банк"], ["Ish", "работа"], ["Ofis", "офис"],
+        ["Bino", "здание"], ["Lift", "лифт"], ["Xizmat", "услуга"], ["Mijoz", "клиент"], ["Tovar", "товар"],
+        ["Xodim", "сотрудник"], ["Hisobot", "отчёт"], ["Majlis", "встреча"], ["Telefon", "телефон"], ["Xat", "письмо"],
+        ["Kalendar", "календарь"], ["Reja", "план"], ["Vazifa", "задача"], ["Tadbirkor", "предприниматель"], ["Ishxonaga", "на работу"]
+    ],
+    [
+        ["Tabiat", "природа"], ["Daraxt", "дерево"], ["Gul", "цветок"], ["O‘rmon", "лес"], ["Daryo", "река"],
+        ["Ko‘l", "озеро"], ["Dengiz", "море"], ["Tog‘", "гора"], ["Osmon", "небо"], ["Bulut", "облако"],
+        ["Quyosh", "солнце"], ["Yomg‘ir", "дождь"], ["Qor", "снег"], ["Shamol", "ветер"], ["Quyosh nur", "солнечный свет"],
+        ["Hayvon", "животное"], ["It", "собака"], ["Mushuk", "кошка"], ["Quyon", "кролик"], ["Qo‘y", "овца"],
+        ["Sigir", "корова"], ["Ot", "лошадь"], ["Qush", "птица"], ["Baliq", "рыба"], ["Arslon", "лев"],
+        ["Maysazor", "лужайка"], ["Barg", "лист"], ["Ildiz", "корень"], ["Yer", "земля"], ["Havo", "воздух"], ["Tosh", "камень"],
+        ["Dala", "поле"], ["Bog‘", "сад"]
+    ],
+    [
+        ["Ovqat", "еда"], ["Nonushta", "завтрак"], ["Tushlik", "обед"], ["Kechki ovqat", "ужин"], ["Laziz", "вкусный"],
+        ["Achchiq", "горький"], ["Shirin", "сладкий"], ["Tuzli", "солёный"], ["Nordir", "кислый"], ["Issiq", "горячий"],
+        ["Sovuq", "холодный"], ["Guruch", "рис"], ["Go‘sht", "мясо"], ["Baliq", "рыба"], ["Tovuq", "курица"],
+        ["Tuxum", "яйцо"], ["Zardob", "жёлток"], ["Pechenye", "печенье"], ["Konfet", "конфета"], ["Muzqaymoq", "мороженое"],
+        ["Sous", "соус"], ["Un", "мука"], ["Bodroq", "холодец"], ["Sho‘rva", "суп"], ["Salat", "салат"],
+        ["Choynak", "чайник"], ["Tarelka", "тарелка"], ["Kosа", "чашка"], ["Qo‘shiqlar", "ложка"], ["Vilka", "вилка"],
+        ["Pichoq", "нож"], ["Stakan", "стакан"], ["Idish", "посуда"], ["Pishirgich", "духовка"], ["Gaz plita", "газовая плита"],
+        ["Tovoq", "сковорода"], ["Sovutgich", "холодильник"]
+    ],
+    [
+        ["Uy jihozi", "мебель"], ["Kreslo", "кресло"], ["Divan", "диван"], ["Yotoq", "кровать"], ["Shkaf", "шкаф"],
+        ["Eski", "старый"], ["Yangi", "новый"], ["Zirak", "умный"], ["Ayrim", "некоторый"], ["Barcha", "все"],
+        ["Tashqarida", "снаружи"], ["Ichida", "внутри"], ["Yonida", "рядом"], ["Orqasida", "сзади"], ["Oldida", "впереди"],
+        ["Ustida", "на"], ["Pastida", "под"], ["Ichkarida", "внутри"], ["Atrofida", "вокруг"], ["Yaqin", "близко"],
+        ["Uzoq", "далеко"], ["Tepada", "наверху"], ["Pastda", "внизу"], ["O‘ngda", "справа"], ["Chapda", "слева"],
+        ["Ko‘cha", "улица"], ["Avtoulov", "автомобиль"], ["Poyezd", "поезд"], ["Samolyot", "самолёт"], ["Kema", "корабль"],
+        ["Velosiped", "велосипед"], ["Taksi", "такси"], ["Metro", "метро"], ["Aeroport", "аэропорт"], ["Sutka", "сутки"],
+        ["Hafta", "неделя"], ["Oy", "месяц"]
+    ],
+    [
+        ["His-tuyg‘u", "чувство"], ["Quvonch", "радость"], ["Qayg‘u", "печаль"], ["Xafa", "грустный"], ["Xursand", "счастливый"],
+        ["Xavotir", "беспокойство"], ["Qo‘rquv", "страх"], ["G‘azab", "гнев"], ["Hayajon", "волнение"], ["Ishonch", "доверие"],
+        ["Begona", "чужой"], ["Yaqin", "близкий"], ["Mehribon", "добрый"], ["Yomon", "плохой"], ["Mehnatkash", "трудолюбивый"],
+        ["Dangasa", "ленивый"], ["Dalja", "смелый"], ["Xayol", "мечта"], ["Orzu", "желание"], ["Umr", "жизнь"],
+        ["Kelajak", "будущее"], ["O‘tmiş", "прошлое"], ["Ishonish", "верить"], ["Yodlash", "запоминать"], ["Tushunish", "понимать"],
+        ["Bilish", "знать"], ["Ko‘rish", "видеть"], ["Eshitish", "слышать"], ["Aytilish", "говорить"], ["So‘rash", "спрашивать"],
+        ["Javob", "ответ"], ["Savol", "вопрос"], ["Muammo", "проблема"], ["Yechim", "решение"], ["Maqsad", "цель"],
+        ["Muvaffaqiyat", "успех"], ["Xato", "ошибка"], ["Takrorlash", "повторять"], ["O‘rganish", "учиться"], ["O‘qish", "читать"]
+    ],
+    [
+        ["Sport", "спорт"], ["Yugurish", "бег"], ["Suzish", "плавание"], ["O‘yin", "игра"], ["Jamoa", "команда"],
+        ["G‘alaba", "победа"], ["Mag‘lubiyat", "поражение"], ["Musobaqa", "соревнование"], ["Murabbiy", "тренер"], ["Sog‘lom", "здоровый"],
+        ["Mashq", "упражнение"], ["Zal", "зал"], ["Koptok", "мяч"], ["Darvoza", "ворота"], ["Futbol", "футбол"],
+        ["Basketbol", "баскетбол"], ["Tennis", "теннис"], ["Shaxmat", "шахматы"], ["Velosport", "велоспорт"], ["Cho‘zilish", "растяжка"],
+        ["Tana", "тело"], ["Muskul", "мышца"], ["Kasallik", "болезнь"], ["Dori", "лекарство"], ["Shifokor", "врач"],
+        ["Tibbiyot", "медицина"], ["Sog‘liq", "здоровье"], ["Uyqu", "сон"], ["Qofiya", "ритм"], ["Oziq", "пища"],
+        ["Vitamin", "витамин"], ["Suv", "вода"], ["Temir", "железо"], ["Yurish", "ходьба"], ["Dam olish", "отдых"],
+        ["Nafas", "дыхание"], ["Harorat", "температура"], ["Bosim", "давление"], ["Shimol", "север"], ["Janub", "юг"],
+        ["Sharq", "восток"], ["G‘arb", "запад"]
+    ],
+    [
+        ["Texnologiya", "технология"], ["Kompyuter", "компьютер"], ["Noutbuk", "ноутбук"], ["Planshet", "планшет"], ["Smartfon", "смартфон"],
+        ["Ekran", "экран"], ["Klaviatura", "клавиатура"], ["Sichqoncha", "мышь"], ["Printer", "принтер"], ["Internet", "интернет"],
+        ["Sayt", "сайт"], ["Ilova", "приложение"], ["Xabar", "сообщение"], ["Dunyo", "мир"], ["Tarmoq", "сеть"],
+        ["Parol", "пароль"], ["Login", "логин"], ["Fayl", "файл"], ["Papka", "папка"], ["Ma’lumot", "данные"],
+        ["Kamera", "камера"], ["Video", "видео"], ["Rasm", "фотография"], ["Mikrofon", "микрофон"], ["Ovoz", "звук"],
+        ["Akkaunt", "аккаунт"], ["Xabar", "уведомление"], ["Yangilik", "новость"], ["Yuklash", "загрузить"], ["Saqlash", "сохранить"],
+        ["O‘chirish", "удалить"], ["Tahrirlash", "редактировать"], ["Yuborish", "отправить"], ["Qidirish", "поиск"], ["Xavfsizlik", "безопасность"],
+        ["Kod", "код"], ["Dastur", "программа"], ["Server", "сервер"], ["Zaxira", "резервная копия"], ["Yangilash", "обновить"],
+        ["Ulash", "подключить"], ["Uzish", "отключить"], ["Quvvat", "заряд"], ["Kabel", "кабель"], ["Signal", "сигнал"]
+    ],
+    [
+        ["Madaniyat", "культура"], ["San’at", "искусство"], ["Musiqa", "музыка"], ["Qo‘shiq", "песня"], ["Ashulachi", "певец"],
+        ["Teatr", "театр"], ["Kino", "кино"], ["Aktyor", "актёр"], ["Rejissyor", "режиссёр"], ["Tasvir", "образ"],
+        ["Rassom", "художник"], ["Kartina", "картина"], ["Haykal", "скульптура"], ["Muzey", "музей"], ["Ko‘rgazma", "выставка"],
+        ["Klassik", "классический"], ["Zamonaviy", "современный"], ["Adabiyot", "литература"], ["She’r", "стихотворение"], ["Roman", "роман"],
+        ["Qissa", "повесть"], ["Muallif", "автор"], ["Shoir", "поэт"], ["Gazeta", "газета"], ["Jurnal", "журнал"],
+        ["Radio", "радио"], ["Televizor", "телевизор"], ["Dastur", "программа"], ["Yangilik", "новость"], ["Intervyu", "интервью"],
+        ["Sahnа", "сцена"], ["Tomosha", "зрелище"], ["Kamera", "камера"], ["Montaj", "монтаж"], ["Ssenariy", "сценарий"],
+        ["Navo", "мелодия"], ["Ritm", "ритм"], ["Qo‘rqinchli", "страшный"], ["Kulgili", "смешной"], ["Hayajonli", "увлекательный"],
+        ["Tarixiy", "исторический"], ["Fantaziya", "фантазия"], ["Shevalar", "языки"], ["Madhiya", "гимн"], ["Turizm", "туризм"],
+        ["Sayohat", "путешествие"], ["Safar", "поездка"], ["Pasport", "паспорт"], ["Mehmonxona", "гостиница"], ["Xarita", "карта"],
+        ["Ekskursiya", "экскурсия"], ["Bagaj", "багаж"], ["Stansiya", "станция"], ["Chiptа", "билет"], ["Yo‘nalish", "маршрут"]
+    ],
+    [
+        ["Jamiyat", "общество"], ["Davlat", "государство"], ["Qonun", "закон"], ["Huquq", "право"], ["Erkinlik", "свобода"],
+        ["Qishloq", "деревня"], ["Shahar", "город"], ["Viloyat", "область"], ["Mintaqa", "регион"], ["Poytaxt", "столица"],
+        ["Prezident", "президент"], ["Hukumat", "правительство"], ["Parlament", "парламент"], ["Saylov", "выборы"], ["Fuqarо", "гражданин"],
+        ["Vazir", "министр"], ["Bosh vazir", "премьер-министр"], ["Sud", "суд"], ["Sudya", "судья"], ["Advokat", "адвокат"],
+        ["Politsiya", "полиция"], ["Jamoat", "общественность"], ["Konstitutsiya", "конституция"], ["Soliq", "налог"], ["Byudjet", "бюджет"],
+        ["Soliqchi", "налоговый инспектор"], ["Iqtisodiyot", "экономика"], ["Savdo", "торговля"], ["Eksport", "экспорт"], ["Import", "импорт"],
+        ["Korxona", "предприятие"], ["Fabrika", "фабрика"], ["Zavod", "завод"], ["Bozor", "рынок"], ["Narx", "цена"],
+        ["Inflyatsiya", "инфляция"], ["Valyuta", "валюта"], ["Depozit", "депозит"], ["Kredit", "кредит"], ["Daromad", "доход"],
+        ["Xarajat", "расход"], ["Jami", "итого"], ["Foiz", "процент"], ["Sug‘urta", "страховка"], ["Soliq to‘lash", "платить налоги"],
+        ["Nazorat", "контроль"], ["Hamjamiyat", "сообщество"], ["Taraqqiyot", "развитие"], ["Xavfsizlik", "безопасность"], ["Tinchlik", "мир"]
+    ],
+    [
+        ["Ta’lim", "образование"], ["Maktab", "школа"], ["Litsey", "лицей"], ["Universitet", "университет"], ["Institut", "институт"],
+        ["Talaba", "студент"], ["Talaba xonasi", "общежитие"], ["O‘qituvchi", "преподаватель"], ["Professor", "профессор"], ["Sinf", "класс"],
+        ["Dars", "урок"], ["Imtihon", "экзамен"], ["Baho", "оценка"], ["Diplom", "диплом"], ["Sertifikat", "сертификат"],
+        ["Mavzu", "тема"], ["Darslik", "учебник"], ["Daftar", "тетрадь"], ["Qalam", "ручка"], ["Qoralama", "черновик"],
+        ["Tadqiqot", "исследование"], ["Fan", "наука"], ["Matematika", "математика"], ["Fizika", "физика"], ["Kimyo", "химия"],
+        ["Biologiya", "биология"], ["Tarix", "история"], ["Geografiya", "география"], ["Iqtisod", "экономика"], ["Grammatika", "грамматика"],
+        ["Til", "язык"], ["Adabiyot", "литература"], ["Maqola", "статья"], ["Topshiriq", "задание"], ["Loyiha", "проект"],
+        ["Hisobot", "отчёт"], ["Ta’rif", "определение"], ["Misol", "пример"], ["Masala", "задача"], ["Hisoblash", "вычислять"],
+        ["Uchirish", "вычитать"], ["Qo‘shish", "складывать"], ["Ko‘paytirish", "умножать"], ["Bo‘lish", "делить"], ["Tenglik", "равенство"],
+        ["Foiz", "процент"], ["Son", "число"], ["Nol", "ноль"], ["Bir", "один"], ["Ming", "тысяча"]
+    ],
+    [
+        ["Kelish", "приходить"], ["Ketish", "уходить"], ["O‘tirmoq", "сидеть"], ["Turmoq", "стоять"], ["Yotmoq", "лежать"],
+        ["O‘tkazmoq", "проводить"], ["Boshlamoq", "начинать"], ["Tugatmoq", "заканчивать"], ["Ochmoq", "открывать"], ["Yopmoq", "закрывать"],
+        ["To‘xtatmoq", "останавливать"], ["Davom etmoq", "продолжать"], ["Aytmoq", "говорить"], ["Olmoq", "брать"], ["Beramoq", "давать"],
+        ["Keltirmoq", "приносить"], ["Olib kelmoq", "принести"], ["Uchrashmoq", "встречаться"], ["Kutmoq", "ждать"], ["Yordam bermoq", "помогать"],
+        ["Qaytarmoq", "возвращать"], ["Yo‘qotmoq", "терять"], ["Topmoq", "находить"], ["Tanlamoq", "выбирать"], ["Ko‘rmoq", "смотреть"],
+        ["Quyish", "наливать"], ["To‘ldirmoq", "наполнять"], ["Bo‘shatmoq", "опорожнять"], ["Kesmoq", "резать"], ["Yuvmoq", "мыть"],
+        ["Tozalamoq", "чистить"], ["Pishirmoq", "готовить"], ["Yemoq", "есть"], ["Ichmoq", "пить"], ["Uxlash", "спать"],
+        ["Uyg‘onmoq", "просыпаться"], ["Kiymoq", "одеваться"], ["Yechinmoq", "раздеваться"], ["Sayr qilmoq", "гулять"], ["Yugurmоq", "бежать"],
+        ["Chizmoq", "рисовать"], ["Yozmoq", "писать"], ["O‘qimoq", "читать"], ["Hisoblamoq", "считать"], ["Ishlamoq", "работать"],
+        ["O‘ynamoq", "играть"], ["Qo‘shiq aytmoq", "петь"], ["Raqqoslik", "танцевать"], ["Kulmoq", "смеяться"], ["Yig‘lamoq", "плакать"]
+    ],
+    [
+        ["Assalomu alaykum", "здравствуйте"], ["Xayrli tong", "доброе утро"], ["Xayrli kech", "добрый вечер"], ["Ko‘rishguncha", "до свидания"], ["Iltimos", "пожалуйста"],
+        ["Kechirasiz", "извините"], ["Uzr", "простите"], ["Tanishganimdan xursandman", "рад познакомиться"], ["Qandaysiz", "как дела"], ["Yaxshimisiz", "как поживаете"],
+        ["Bunday", "так"], ["Shunday", "именно так"], ["Alohida", "отдельно"], ["Birga", "вместе"], ["Shoshiling", "поторопитесь"],
+        ["To‘xta", "стой"], ["Keling", "приходите"], ["Yuring", "идите"], ["O‘ting", "проходите"], ["O‘tiring", "садитесь"],
+        ["Yaxshi", "хорошо"], ["Ajoyib", "замечательно"], ["Zo‘r", "отлично"], ["Juda yaxshi", "очень хорошо"], ["Yomon emas", "неплохо"],
+        ["Haqiqatan", "действительно"], ["Albatta", "конечно"], ["Ehtimol", "возможно"], ["Hech bo‘lmaganda", "по крайней мере"], ["Chunki", "потому что"],
+        ["Lekin", "но"], ["Shuning uchun", "поэтому"], ["Agar", "если"], ["Garchi", "хотя"], ["Hatto", "даже"],
+        ["Faqat", "только"], ["Yana", "ещё"], ["Balki", "может быть"], ["Darhol", "сразу"], ["Ohista", "тихо"],
+        ["Ishonaman", "я верю"], ["Tushundim", "я понял"], ["Esladim", "я вспомнил"], ["Unutdim", "я забыл"], ["Qayta so‘rang", "спросите снова"],
+        ["Bir daqiqa", "одну минуту"], ["Bu yerda", "здесь"], ["U yerda", "там"], ["Qancha turadi", "сколько стоит"], ["Hisob", "счёт"]
     ]
 ];
+
+stages.splice(15);
+const stageWordCounts = [20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48];
+stages.forEach((stage, index) => {
+    if (stage.length > stageWordCounts[index]) {
+        stage.splice(stageWordCounts[index]);
+    }
+});
+
+const STAGE_REWARD = 10000;
 
 const defaultState = {
     balance: 0,
@@ -52,6 +196,7 @@ let recognizing = false;
 let autoListenAfterCurrent = false;
 let gameStarted = false;
 let micTestStream = null;
+let selectedMicId = localStorage.getItem("ruschaQadamMicId") || "";
 
 const $ = (selector) => document.querySelector(selector);
 const stageTabs = $("#stageTabs");
@@ -131,10 +276,12 @@ function openStage(index) {
 
 function renderWord() {
     const [uzbek] = stages[state.activeStage][wordIndex];
+    const wordTotal = stages[state.activeStage].length;
     $("#uzbekWord").textContent = uzbek;
     $("#wordCounter").textContent = wordIndex + 1;
+    $("#wordTotal").textContent = wordTotal;
     $("#stageLabel").textContent = `${state.activeStage + 1}-bosqich`;
-    $("#progressFill").style.width = `${((wordIndex + 1) / 20) * 100}%`;
+    $("#progressFill").style.width = `${((wordIndex + 1) / wordTotal) * 100}%`;
     $("#revealButton").hidden = true;
     $("#correctButton").hidden = true;
     setStatus("Tayyor");
@@ -248,6 +395,53 @@ function setupRecognition() {
     return instance;
 }
 
+function getSelectedMicConstraints() {
+    if (!selectedMicId) return { audio: true };
+    return {
+        audio: {
+            deviceId: { exact: selectedMicId }
+        }
+    };
+}
+
+async function refreshMicrophoneList(preferPermission = false) {
+    if (!navigator.mediaDevices?.enumerateDevices) return;
+
+    try {
+        let permissionStream = null;
+        if (preferPermission) {
+            permissionStream = await navigator.mediaDevices.getUserMedia(getSelectedMicConstraints());
+        }
+
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter((device) => device.kind === "audioinput");
+        const select = $("#micSelect");
+
+        select.innerHTML = '<option value="">Avtomatik (brauzer tanlaydi)</option>';
+        inputs.forEach((device, index) => {
+            const option = document.createElement("option");
+            option.value = device.deviceId;
+            option.textContent = device.label || `Mikrofon ${index + 1}`;
+            select.appendChild(option);
+        });
+        select.value = selectedMicId && inputs.some((device) => device.deviceId === selectedMicId)
+            ? selectedMicId
+            : "";
+
+        if (permissionStream) {
+            permissionStream.getTracks().forEach((track) => track.stop());
+        }
+    } catch (error) {
+        const messages = {
+            NotAllowedError: "Mikrofon ruxsati berilmadi.",
+            NotFoundError: "Mikrofon topilmadi.",
+            OverconstrainedError: "Tanlangan mikrofon mavjud emas. Avtomatik variantni tanlang.",
+            NotReadableError: "Mikrofon boshqa dastur tomonidan band."
+        };
+        setStatus(messages[error.name] || `Mikrofon ro‘yxatini olishda xato: ${error.name}`, "error");
+    }
+}
+
 async function startListening() {
     if (recognizing) return;
     if (!window.isSecureContext) {
@@ -262,7 +456,7 @@ async function startListening() {
             if (micTestStream) {
                 micTestStream.getTracks().forEach((track) => track.stop());
             }
-            micTestStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            micTestStream = await navigator.mediaDevices.getUserMedia(getSelectedMicConstraints());
             micTestStream.getTracks().forEach((track) => track.stop());
             micTestStream = null;
         } catch (error) {
@@ -437,9 +631,10 @@ async function testMicrophone() {
     }
 
     try {
-        micTestStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micTestStream = await navigator.mediaDevices.getUserMedia(getSelectedMicConstraints());
         const devices = await navigator.mediaDevices.enumerateDevices();
         const audioInputs = devices.filter((device) => device.kind === "audioinput");
+        await refreshMicrophoneList(false);
         setStatus(`Mikrofon ulandi: ${audioInputs.length} ta kirish qurilmasi`, "success");
         showToast("Endi mikrofoningizga bir necha soniya gapiring");
 
@@ -475,6 +670,7 @@ async function testMicrophone() {
         const messages = {
             NotAllowedError: "Mikrofon ruxsati berilmagan. Brauzer sozlamalarida Mikrofonni yoqing.",
             NotFoundError: "Mikrofon topilmadi. Telefon mikrofonini tekshiring.",
+            OverconstrainedError: "Tanlangan mikrofon mavjud emas. «Avtomatik» variantini tanlab qayta urinib ko‘ring.",
             NotReadableError: "Mikrofon band. Qo‘ng‘iroq, ovoz yozish, diktafon va boshqa mikrofon ishlatadigan dasturlarni yopib, qayta urinib ko‘ring.",
             SecurityError: "HTTPS yoki localhost orqali oching."
         };
@@ -496,7 +692,7 @@ function finishStage() {
     const stageIndex = state.activeStage;
     const alreadyCompleted = state.completedStages.includes(stageIndex);
     if (!stageInRunMistake && !alreadyCompleted) {
-        state.balance += 5000;
+        state.balance += STAGE_REWARD;
         state.earningRuns += 1;
         if (!state.completedStages.includes(stageIndex)) state.completedStages.push(stageIndex);
         saveState();
@@ -504,7 +700,7 @@ function finishStage() {
         showResult(
             "🎉",
             "Mukammal urinish!",
-            `20 ta so‘zni bitta urinishda aytdingiz. Qutichaga 5 000 so‘m qo‘shildi.`,
+            `${stages[stageIndex].length} ta so‘zni bitta urinishda aytdingiz. Qutichaga ${formatMoney(STAGE_REWARD)} qo‘shildi.`,
             true
         );
     } else {
@@ -603,6 +799,11 @@ $("#micButton").addEventListener("click", () => {
     startListening();
 });
 $("#micTestButton").addEventListener("click", testMicrophone);
+$("#micSelect").addEventListener("change", () => {
+    selectedMicId = $("#micSelect").value;
+    localStorage.setItem("ruschaQadamMicId", selectedMicId);
+    setStatus(selectedMicId ? "Tanlangan mikrofon saqlandi" : "Avtomatik mikrofon tanlandi", "success");
+});
 $("#listenButton").addEventListener("click", speakRussian);
 $("#revealButton").addEventListener("click", revealAnswer);
 $("#correctButton").addEventListener("click", handleCorrect);
@@ -648,3 +849,8 @@ $("#resultButton").addEventListener("click", () => {
 
 $("#soundIcon").textContent = state.sound ? "🔊" : "🔇";
 renderAll();
+refreshMicrophoneList(false);
+
+if (navigator.mediaDevices?.addEventListener) {
+    navigator.mediaDevices.addEventListener("devicechange", () => refreshMicrophoneList(false));
+}
