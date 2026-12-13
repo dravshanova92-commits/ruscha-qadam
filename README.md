@@ -1,4 +1,4 @@
-# Ruscha Qadam
+# Bilimdan boylikgacha bir qadam
 
 O‘zbekcha so‘zlarni rus tilida ovoz orqali aytishga mo‘ljallangan statik o‘yin.
 

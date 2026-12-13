@@ -891,7 +891,7 @@ $("#installButton").addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
     $("#installButton").hidden = true;
-    showToast("Ruscha Qadam ilovasi o‘rnatildi");
+    showToast("Bilimdan boylikgacha bir qadam ilovasi o‘rnatildi");
 });
 
 if ("serviceWorker" in navigator) {

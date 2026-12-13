@@ -1,7 +1,7 @@
 {
-  "name": "Ruscha Qadam",
-  "short_name": "Ruscha Qadam",
-  "description": "Ruscha so‘zlarni ovoz orqali o‘rganish ilovasi",
+  "name": "Bilimdan boylikgacha bir qadam",
+  "short_name": "Bir qadam",
+  "description": "Bilim va rivojlanish ilovasi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -19,12 +19,6 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

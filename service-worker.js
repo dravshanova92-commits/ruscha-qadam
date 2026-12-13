@@ -1,4 +1,4 @@
-const CACHE_NAME = "ruscha-qadam-v2";
+const CACHE_NAME = "bir-qadam-v3";
 const APP_FILES = [
     "./",
     "./index.html",
@@ -7,8 +7,7 @@ const APP_FILES = [
     "./manifest.webmanifest",
     "./icon-192.png",
     "./icon-512.png",
-    "./apple-touch-icon.png",
-    "./icon.svg"
+    "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
