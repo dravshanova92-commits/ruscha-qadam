@@ -79,6 +79,15 @@ button { cursor: pointer; }
 
 .main-content { width: 100%; max-width: 1100px; margin: 0 auto; padding: 28px 42px 48px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.home-contact {
+    display: grid;
+    gap: 2px;
+    margin-left: auto;
+    margin-right: 12px;
+    text-align: right;
+}
+.home-contact strong { font-size: 13px; }
+.home-contact a { color: var(--primary); font-size: 12px; font-weight: 800; text-decoration: none; }
 .eyebrow { margin: 0 0 3px; color: var(--muted); font-size: 12px; font-weight: 700; }
 .topbar h1, .view-heading h2 { margin: 0; font-size: 26px; }
 .sound-toggle {
@@ -246,6 +255,8 @@ button { cursor: pointer; }
     .nav { grid-template-columns: repeat(3, 1fr); }
     .nav-item { justify-content: center; padding: 10px 4px; font-size: 12px; }
     .main-content { padding: 20px 16px 92px; }
+    .topbar { flex-wrap: wrap; gap: 10px; }
+    .home-contact { order: 3; width: 100%; margin: 0; text-align: left; }
     .stage-row { gap: 5px; }
     .stage-tab { min-height: 52px; font-size: 12px; }
     .game-card { min-height: 520px; padding: 18px 14px 22px; }
