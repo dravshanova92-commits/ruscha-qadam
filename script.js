@@ -200,6 +200,16 @@ let selectedMicId = localStorage.getItem("ruschaQadamMicId") || "";
 const $ = (selector) => document.querySelector(selector);
 const stageTabs = $("#stageTabs");
 const wordStageSelect = $("#wordStageSelect");
+const homeContactVideo = $(".home-contact-video");
+const homeContactAudio = $("#homeContactAudio");
+
+homeContactVideo.volume = 0.25;
+homeContactAudio.addEventListener("click", () => {
+    homeContactVideo.muted = !homeContactVideo.muted;
+    homeContactAudio.textContent = homeContactVideo.muted ? "🔇" : "🔊";
+    homeContactAudio.setAttribute("aria-label", homeContactVideo.muted ? "Video ovozini yoqish" : "Video ovozini o‘chirish");
+    homeContactAudio.setAttribute("aria-pressed", String(!homeContactVideo.muted));
+});
 
 function loadState() {
     try {

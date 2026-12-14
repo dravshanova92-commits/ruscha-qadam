@@ -21,6 +21,7 @@ const contentTypes = {
     ".js": "text/javascript; charset=utf-8",
     ".json": "application/json; charset=utf-8",
     ".webmanifest": "application/manifest+json; charset=utf-8",
+    ".mp4": "video/mp4",
     ".svg": "image/svg+xml"
 };
 
