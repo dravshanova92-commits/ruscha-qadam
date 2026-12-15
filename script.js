@@ -192,7 +192,6 @@ let wordIndex = 0;
 let stageInRunMistake = false;
 let recognition = null;
 let recognizing = false;
-let autoListenAfterCurrent = false;
 let gameStarted = false;
 let micTestStream = null;
 let selectedMicId = localStorage.getItem("ruschaQadamMicId") || "";
@@ -566,13 +565,9 @@ async function startListening() {
     recognition.onend = () => {
         clearTimeout(listeningTimer);
         recognizing = false;
+        recognition = null;
         $("#micButton").classList.remove("listening");
         $("#micLabel").textContent = gameStarted ? "Qayta tinglash" : "O‘yinni boshlash";
-        if (autoListenAfterCurrent) {
-            autoListenAfterCurrent = false;
-            startListening();
-            return;
-        }
         if (!resultReceived) {
             setStatus("Eshitilmadi. Mikrofonni tekshirib, qayta ayting", "error");
             stageInRunMistake = true;
@@ -599,11 +594,8 @@ function handleCorrect() {
         if (wordIndex < stages[state.activeStage].length - 1) {
             wordIndex++;
             renderWord();
-            autoListenAfterCurrent = true;
-            if (!recognizing) {
-                autoListenAfterCurrent = false;
-                startListening();
-            }
+            setStatus("Keyingi so‘zni aytish uchun mikrofonga bosing", "success");
+            $("#micLabel").textContent = "Keyingi so‘zni aytish";
         } else {
             finishStage();
         }
