@@ -65,6 +65,15 @@ GitHub Pages statik hosting bo‘lgani uchun Telegram botga sertifikat yubora ol
 
 Render’ning bepul rejasida xizmatning ishlash/uyqu cheklovlari bo‘lishi mumkin. Doim tayyor turishi kerak bo‘lsa, reja shartlari va narxini tekshiring.
 
+## Sertifikat yuborilishini tez sinash
+
+100 tanga yig‘masdan Telegram sozlamalarini tekshirish uchun:
+
+1. Render servisining **Environment** bo‘limiga `CERTIFICATE_TEST_KEY` nomli o‘zgaruvchini qo‘shing. Qiymat sifatida kamida 16 belgili maxfiy kalit tanlang va uni hech kimga yubormang.
+2. Deploy `Live` bo‘lgach, Render saytingiz manzilining oxiriga `/certificate-test` qo‘shib oching.
+3. Ism-familiya va Render’da saqlagan test kalitini kiriting. Sinov PDF’i Telegramga yuboriladi; o‘yin tangalari o‘zgarmaydi.
+4. Sinov tugagach, **Environment** bo‘limidan `CERTIFICATE_TEST_KEY`’ni o‘chirib, saqlang. Shunda sinov sahifasi va endpoint o‘chadi.
+
 ## ngrok orqali do‘stlarga ochiq hosting
 
 Kompyuterda server va ngrok tunnelini alohida terminalda ishga tushiring:

@@ -33,6 +33,18 @@ function sendJson(response, statusCode, payload) {
     response.end(JSON.stringify(payload));
 }
 
+function isCertificateTestEnabled() {
+    return typeof process.env.CERTIFICATE_TEST_KEY === "string"
+        && process.env.CERTIFICATE_TEST_KEY.length >= 16;
+}
+
+function matchesCertificateTestKey(providedKey) {
+    if (!isCertificateTestEnabled() || typeof providedKey !== "string") return false;
+    const expected = Buffer.from(process.env.CERTIFICATE_TEST_KEY, "utf8");
+    const provided = Buffer.from(providedKey, "utf8");
+    return provided.length === expected.length && crypto.timingSafeEqual(provided, expected);
+}
+
 function readJson(request) {
     return new Promise((resolve, reject) => {
         let body = "";
@@ -182,6 +194,25 @@ function sendTelegramCertificate(pdf, name, silverCoins) {
     });
 }
 
+async function deliverCertificate(request, response, name, silverCoins) {
+    const address = request.socket.remoteAddress || "unknown";
+    const lastRequestAt = certificateRequests.get(address) || 0;
+    if (Date.now() - lastRequestAt < 15000) {
+        sendJson(response, 429, { error: "Iltimos, sertifikat yuborishdan oldin biroz kuting." });
+        return;
+    }
+    certificateRequests.set(address, Date.now());
+
+    try {
+        const pdf = createCertificatePdf(name, silverCoins);
+        await sendTelegramCertificate(pdf, name, silverCoins);
+        sendJson(response, 200, { message: "Sertifikat Telegramga tekshiruv uchun yuborildi." });
+    } catch (error) {
+        console.error("Certificate delivery failed:", error.message);
+        sendJson(response, 503, { error: error.message || "Sertifikat yuborilmadi." });
+    }
+}
+
 function handleRequest(request, response) {
     const requestPath = decodeURIComponent((request.url || "/").split("?")[0]);
 
@@ -194,28 +225,50 @@ function handleRequest(request, response) {
                 return;
             }
 
-            const address = request.socket.remoteAddress || "unknown";
-            const lastRequestAt = certificateRequests.get(address) || 0;
-            if (Date.now() - lastRequestAt < 15000) {
-                sendJson(response, 429, { error: "Iltimos, sertifikat yuborishdan oldin biroz kuting." });
-                return;
-            }
-            certificateRequests.set(address, Date.now());
-
-            try {
-                const pdf = createCertificatePdf(name, Math.min(100, silverCoins));
-                await sendTelegramCertificate(pdf, name, Math.min(100, silverCoins));
-                sendJson(response, 200, { message: "Sertifikat Telegramga tekshiruv uchun yuborildi." });
-            } catch (error) {
-                console.error("Certificate delivery failed:", error.message);
-                sendJson(response, 503, { error: error.message || "Sertifikat yuborilmadi." });
-            }
+            await deliverCertificate(request, response, name, Math.min(100, silverCoins));
         }).catch((error) => {
             if (!response.destroyed) sendJson(response, 400, { error: error.message });
         });
         return;
     }
-    const relativePath = requestPath === "/" ? "index.html" : requestPath.replace(/^\/+/, "");
+
+    if (request.method === "POST" && requestPath === "/api/certificate/test") {
+        if (!isCertificateTestEnabled()) {
+            sendJson(response, 404, { error: "Test rejimi yoqilmagan." });
+            return;
+        }
+
+        readJson(request).then(async (body) => {
+            if (!matchesCertificateTestKey(body.testKey)) {
+                sendJson(response, 401, { error: "Test kaliti noto‘g‘ri." });
+                return;
+            }
+
+            const name = typeof body.name === "string" ? body.name.trim() : "";
+            if (name.length < 2 || name.length > 80) {
+                sendJson(response, 400, { error: "Ism-familiyani 2–80 belgi bilan kiriting." });
+                return;
+            }
+
+            await deliverCertificate(request, response, name, 100);
+        }).catch((error) => {
+            if (!response.destroyed) sendJson(response, 400, { error: error.message });
+        });
+        return;
+    }
+
+    if ((requestPath === "/certificate-test" || requestPath === "/certificate-test.html")
+        && !isCertificateTestEnabled()) {
+        response.writeHead(404);
+        response.end("Not found");
+        return;
+    }
+
+    const relativePath = requestPath === "/"
+        ? "index.html"
+        : requestPath === "/certificate-test"
+            ? "certificate-test.html"
+            : requestPath.replace(/^\/+/, "");
     const filePath = path.resolve(root, relativePath);
 
     if (!filePath.startsWith(root)) {

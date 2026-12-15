@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sertifikat yuborilishini sinash</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="certificate-test-page">
+        <section class="certificate-test-card">
+            <p class="eyebrow">Faqat egasi uchun</p>
+            <h1>Sertifikat yuborilishini sinash</h1>
+            <p>Bu sinov Telegramga 100 tangalik namuna sertifikat yuboradi. O‘yindagi tangalaringiz o‘zgarmaydi.</p>
+            <form id="certificateTestForm">
+                <label for="certificateTestName">Ism-familiya</label>
+                <input id="certificateTestName" name="name" autocomplete="name" required minlength="2" maxlength="80">
+                <label for="certificateTestKey">Render’da saqlangan test kaliti</label>
+                <input id="certificateTestKey" name="testKey" type="password" autocomplete="off" required>
+                <button class="certificate-test-submit" type="submit">Sinov sertifikatini yuborish</button>
+            </form>
+            <p id="certificateTestStatus" class="certificate-test-status" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+    <script>
+        const form = document.querySelector("#certificateTestForm");
+        const status = document.querySelector("#certificateTestStatus");
+        const button = form.querySelector("button");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            button.disabled = true;
+            status.textContent = "Sertifikat yuborilmoqda...";
+            const name = form.elements.name.value.trim();
+            const testKey = form.elements.testKey.value;
+
+            try {
+                const response = await fetch("/api/certificate/test", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, testKey })
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "Sertifikat yuborilmadi.");
+                status.textContent = "Sinov sertifikati Telegramga yuborildi.";
+                form.reset();
+            } catch (error) {
+                status.textContent = error.message || "Serverga ulanib bo‘lmadi.";
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
