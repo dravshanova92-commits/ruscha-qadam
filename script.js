@@ -468,6 +468,7 @@ async function startListening() {
             micTestStream = await navigator.mediaDevices.getUserMedia(getSelectedMicConstraints());
             micTestStream.getTracks().forEach((track) => track.stop());
             micTestStream = null;
+            await new Promise((resolve) => setTimeout(resolve, 150));
         } catch (error) {
             const messages = {
                 NotAllowedError: "Mikrofon ruxsati berilmagan. Xabarni tasdiqlab, yana bosing.",
@@ -493,6 +494,7 @@ async function startListening() {
 
     let resultReceived = false;
     let wordResolved = false;
+    let recognitionErrorReceived = false;
     let listeningTimer = null;
 
     recognition.onstart = () => {
@@ -542,14 +544,17 @@ async function startListening() {
 
     recognition.onerror = (event) => {
         clearTimeout(listeningTimer);
+        recognitionErrorReceived = true;
         const messages = {
             "not-allowed": "Mikrofon ruxsati berilmagan",
             "service-not-allowed": "Brauzer ovoz xizmatini bloklagan",
             "no-speech": "Ovoz eshitilmadi",
             "audio-capture": "Mikrofon band yoki topilmadi. Qo‘ng‘iroq, ovoz yozish va boshqa mikrofon dasturlarini yopib, qayta urinib ko‘ring.",
-            "network": "Ovoz tanish uchun internet kerak"
+            "network": "Ovoz tanish uchun internet kerak. Wi-Fi yoki mobil internetni tekshiring.",
+            "language-not-supported": "Rus tili ovoz tanishda qo‘llab-quvvatlanmadi",
+            "aborted": "Ovoz tinglash bekor qilindi. Qayta bosing."
         };
-        setStatus(messages[event.error] || "Eshitilmadi. Qayta ayting", "error");
+        setStatus(`${messages[event.error] || "Eshitilmadi"} (xato: ${event.error})`, "error");
         stageInRunMistake = true;
         showRecoveryButtons();
     };
@@ -557,6 +562,7 @@ async function startListening() {
     recognition.onnomatch = () => {
         clearTimeout(listeningTimer);
         resultReceived = true;
+        recognitionErrorReceived = true;
         stageInRunMistake = true;
         setStatus("So‘z tushunilmadi. Qayta ayting yoki to‘g‘ri variantni tinglang", "error");
         showRecoveryButtons();
@@ -568,8 +574,8 @@ async function startListening() {
         recognition = null;
         $("#micButton").classList.remove("listening");
         $("#micLabel").textContent = gameStarted ? "Qayta tinglash" : "O‘yinni boshlash";
-        if (!resultReceived) {
-            setStatus("Eshitilmadi. Mikrofonni tekshirib, qayta ayting", "error");
+        if (!resultReceived && !recognitionErrorReceived) {
+            setStatus("Ovoz eshitilmadi. Mikrofonni tekshirib, so‘zni yaqqolroq ayting", "error");
             stageInRunMistake = true;
             showRecoveryButtons();
         }
