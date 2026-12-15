@@ -38,8 +38,8 @@
             </nav>
 
             <div class="wallet-mini">
-                <span>Qutichada</span>
-                <strong id="sidebarBalance">0 so‘m</strong>
+                <span>Kumush tangalar</span>
+                <strong id="sidebarBalance">0 / 100</strong>
             </div>
         </aside>
 
@@ -57,7 +57,7 @@
                     <div class="home-contact-info">
                         <strong>Dilnoza Nayimovna</strong>
                         <span>Buyurtmalar uchun</span>
-                        <a href="tel:+99889072827">889072827</a>
+                        <a href="tel:+998889072827">+998 88 907 28 27</a>
                     </div>
                 </div>
                 <button class="sound-toggle" id="soundToggle" type="button" aria-label="Ovozlarni o‘chirish">
@@ -131,21 +131,21 @@
             <section class="view" id="walletView">
                 <div class="wallet-grid">
                     <article class="balance-card">
-                        <p>Jami jamg‘arma</p>
-                        <strong id="walletBalance">0 so‘m</strong>
+                        <p>Kumush tangalar</p>
+                        <strong id="walletBalance">0 / 100</strong>
                         <div class="wallet-progress">
                             <div id="walletProgress"></div>
                         </div>
-                        <span id="walletHint">50 000 so‘mga kartaga o‘tkazish mumkin</span>
-                        <button class="withdraw-button" id="withdrawButton" type="button" disabled>
-                            Kartaga o‘tkazish
+                        <span id="walletHint">50 000 so‘mlik vaucher uchun 100 ta kumush tanga to‘plang</span>
+                        <button class="withdraw-button" id="certificateButton" type="button" disabled>
+                            Sertifikat 100 tangada ochiladi
                         </button>
                     </article>
 
                     <article class="stats-card">
                         <h3>Natijalaringiz</h3>
                         <div class="stat-row">
-                            <span>O‘tilgan bosqichlar</span>
+                            <span>Tugatilgan bosqichlar</span>
                             <strong id="completedStages">0</strong>
                         </div>
                         <div class="stat-row">
@@ -153,8 +153,8 @@
                             <strong id="learnedWords">0</strong>
                         </div>
                         <div class="stat-row">
-                            <span>To‘liq urinishlar</span>
-                            <strong id="earningRuns">0</strong>
+                            <span>Mukammal bosqichlar</span>
+                            <strong id="perfectStages">0</strong>
                         </div>
                     </article>
                 </div>
@@ -164,17 +164,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <dialog class="modal" id="paymentModal">
-        <form method="dialog" id="paymentForm">
-            <button class="modal-close" value="cancel" aria-label="Yopish">×</button>
-            <div class="modal-icon">💳</div>
-            <h2>4-bosqichni ochish</h2>
-            <p>Keyingi bosqichlar uchun bir martalik 100 000 so‘m Payme to‘lovi talab qilinadi.</p>
-            <p class="demo-note" id="paymentNotice">Haqiqiy karta ma’lumotlari ilovaga kiritilmaydi. To‘lov Payme xavfsiz sahifasida amalga oshiriladi.</p>
-            <button class="primary-button" id="paymeButton" type="submit">Payme orqali to‘lash</button>
-        </form>
-    </dialog>
-
     <dialog class="modal" id="resultModal">
         <div class="result-content">
             <div class="modal-icon" id="resultIcon">🏆</div>
@@ -182,6 +171,20 @@
             <p id="resultText"></p>
             <button class="primary-button" id="resultButton" type="button">Davom etish</button>
         </div>
+    </dialog>
+
+    <dialog class="modal" id="certificateModal">
+        <form id="certificateForm">
+            <button class="modal-close" id="certificateClose" type="button" aria-label="Yopish">×</button>
+            <div class="modal-icon">🏆</div>
+            <h2>50 000 so‘mlik vaucher yutdingiz!</h2>
+            <p>Ism-familiyangiz bilan PDF sertifikat Telegramga tekshiruv uchun yuboriladi. Brauzerda saqlangan natijani tashkilotchi tasdiqlashi kerak.</p>
+            <label for="certificateName">Sertifikatdagi ism-familiya</label>
+            <input id="certificateName" name="name" type="text" maxlength="80" autocomplete="name" required>
+            <p class="demo-note" id="certificateStatus" role="status">PDF sertifikat Telegram botga tekshiruv uchun yuboriladi.</p>
+            <p class="demo-note">Mukofotni tasdiqlash uchun <a href="tel:+998889072827">+998 88 907 28 27 raqamiga qo‘ng‘iroq qiling</a>.</p>
+            <button class="primary-button" id="sendCertificateButton" type="submit">PDF sertifikatni yuborish</button>
+        </form>
     </dialog>
 
     <script src="script.js"></script>

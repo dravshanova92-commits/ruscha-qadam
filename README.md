@@ -51,7 +51,19 @@ Telefon brauzerida ovoz tanish odatda faqat **HTTPS** saytida ishlaydi.
 4. Telefon brauzerida server terminalida ko‘rsatilgan joriy HTTPS adresini oching.
 5. Xavfsiz bog‘lanishni tasdiqlang va mikrofon ruxsatini bering.
 
-Doimiy ochiq hosting uchun GitHub Pages’dan foydalanish tavsiya qilinadi.
+Faqat statik demo uchun GitHub Pages’dan foydalanish mumkin.
+
+GitHub Pages statik hosting bo‘lgani uchun Telegram botga sertifikat yubora olmaydi. Mukofot sertifikati ishlashi uchun ilovani `server.js` bilan Node.js hostingda joylang; sayt va `/api/certificate/send` shu domen orqali xizmat qilishi kerak.
+
+## Render’da Node.js serverini joylash
+
+1. Avval ilovaning so‘nggi o‘zgarishlarini GitHub `main` branch’iga yuboring.
+2. [Render Dashboard](https://dashboard.render.com/)ga GitHub orqali kiring. **New > Web Service** tanlab, `dravshanova92-commits/ruscha-qadam` repozitoriyasini ulang.
+3. Sozlamalarda **Branch**=`main`, **Language**=`Node`, **Build Command**=`npm install`, **Start Command**=`npm start` kiriting.
+4. **Environment Variables** bo‘limiga `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `OWNER_PHONE` (`+998889072827`) qiymatlarini qo‘shing. Tokenni kod yoki GitHub’ga yozmang.
+5. **Deploy Web Service** bosing. Deploy tugagach, Render bergan `https://...onrender.com` manzili orqali ilovani oching. GitHub Pages manzili Telegram endpointini ishlatmaydi.
+
+Render’ning bepul rejasida xizmatning ishlash/uyqu cheklovlari bo‘lishi mumkin. Doim tayyor turishi kerak bo‘lsa, reja shartlari va narxini tekshiring.
 
 ## ngrok orqali do‘stlarga ochiq hosting
 
@@ -79,8 +91,26 @@ ngrok http https://127.0.0.1:8000 --domain=nomingiz.ngrok.app
 
 - Google Chrome yoki Microsoft Edge brauzerida ovoz tanish yaxshiroq ishlaydi.
 - Mikrofon uchun HTTPS yoki `localhost` zarur.
-- 15 ta o‘quv bosqichi mavjud. Har bir keyingi bosqichda so‘zlar soni ortib boradi: 20 dan 48 tagacha.
-- Xatosiz yakunlangan har bir bosqich uchun 10 000 so‘m qo‘shiladi.
+- 25 ta bosqich mavjud: dastlabki 15 bosqichda 20–48 ta so‘z, keyingi 10 bosqichda esa murakkabroq iboralar o‘rganiladi.
+- Bir bosqichdagi barcha so‘zlarni xatosiz aytsangiz 10 ta kumush tanga beriladi. Mukofot olingan bosqich qayta o‘ynalmaydi; xato bo‘lgan urinishda tanga berilmaydi va qayta mashq qilish mumkin.
+- 100 ta kumush tanga 50 000 so‘mlik vaucherga teng. Bu karta orqali avtomatik to‘lov emas: sertifikat egasi mukofotni telefon orqali tasdiqlaydi.
+- Progress brauzer xotirasida saqlanadi va o‘zgartirilishi mumkin. Telegramga yuboriladigan PDF mukofot da’vosi hisoblanadi, tasdiqlangan to‘lov hujjati emas; pul berishdan oldin natijani alohida tekshiring.
 - GitHub Pages HTTPS manzilidan Chrome yoki Edge orqali ochib, brauzer menyusida **Ilovani o‘rnatish** yoki **Bosh ekranga qo‘shish**ni tanlang.
 - Quticha, o‘tilgan bosqichlar va ro‘yxat ma’lumotlari brauzerning `localStorage` xotirasida saqlanadi.
-- Bu demo versiya. Real karta to‘lovi, pul o‘tkazish yoki 100 000 so‘m ro‘yxat to‘lovi real bajarilmaydi.
+
+## Telegram sertifikatini sozlash
+
+1. Telegram’da `@BotFather`ga yozib, `/newbot` buyrug‘i bilan bot yarating. Berilgan tokenni sir saqlang.
+2. Yangi botni ochib, unga `/start` yuboring.
+3. PowerShell’da tokenni o‘zgaruvchiga xavfsizroq so‘rab, chat ID’ni oling:
+
+   ```powershell
+   $env:TELEGRAM_BOT_TOKEN = Read-Host "Telegram bot tokeni"
+   (Invoke-RestMethod "https://api.telegram.org/bot$env:TELEGRAM_BOT_TOKEN/getUpdates").result | ConvertTo-Json -Depth 10
+   ```
+
+   Javobdagi `message.chat.id` qiymati — `TELEGRAM_CHAT_ID`. Tokenni chatga, kodga yoki repozitoriyga qo‘shmang.
+4. Hosting sozlamalarida `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` va kerak bo‘lsa `OWNER_PHONE` (`+998889072827`) environment variables’ni kiriting. `PORT` hosting tomonidan beriladi.
+5. Hostingning start buyrug‘i `node server.js` bo‘lsin. Ilovani GitHub Pages emas, shu Node.js server domeni orqali oching.
+
+Bot sozlanmaguncha sertifikat yuborish tugmasi xato ko‘rsatadi va qayta urinish mumkin. Server botga faqat PDF da’voni yuboradi; pulni avtomatik o‘tkazmaydi.

@@ -1,4 +1,4 @@
-const CACHE_NAME = "bir-qadam-v3";
+const CACHE_NAME = "bir-qadam-v4";
 const APP_FILES = [
     "./",
     "./index.html",

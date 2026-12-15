@@ -35,11 +35,11 @@ const stages = [
         ["Quloq", "ухо"], ["Qo‘rqish", "бояться"], ["Quvonch", "радость"], ["Tinchlik", "мир"]
     ],
     [
-        ["Nonvoy", "пекарь"], ["Shifokor", "врач"], ["O‘qituvchi", "учитель"], ["Haydovchi", "водитель"], ["Politsiya", "полиция"],
+        ["Nonvoy", "пекарь"], ["Farmatsevt", "фармацевт"], ["O‘qituvchi", "учитель"], ["Haydovchi", "водитель"], ["Politsiya", "полиция"],
         ["Do‘kon", "магазин"], ["Bozor", "рынок"], ["Narx", "цена"], ["Pul", "деньги"], ["Hamyon", "кошелек"],
         ["Chek", "чек"], ["Pochta", "почта"], ["Bank", "банк"], ["Ish", "работа"], ["Ofis", "офис"],
-        ["Bino", "здание"], ["Lift", "лифт"], ["Xizmat", "услуга"], ["Mijoz", "клиент"], ["Tovar", "товар"],
-        ["Xodim", "сотрудник"], ["Hisobot", "отчёт"], ["Majlis", "встреча"], ["Telefon", "телефон"], ["Xat", "письмо"],
+        ["Qabulxona", "приёмная"], ["Lift", "лифт"], ["Xizmat", "услуга"], ["Mijoz", "клиент"], ["Tovar", "товар"],
+        ["Xodim", "сотрудник"], ["Hisobot", "отчёт"], ["Majlis", "встреча"], ["Rahbar", "руководитель"], ["Xat", "письмо"],
         ["Kalendar", "календарь"], ["Reja", "план"], ["Vazifa", "задача"], ["Tadbirkor", "предприниматель"], ["Ishxonaga", "на работу"]
     ],
     [
@@ -53,8 +53,8 @@ const stages = [
     ],
     [
         ["Ovqat", "еда"], ["Nonushta", "завтрак"], ["Tushlik", "обед"], ["Kechki ovqat", "ужин"], ["Laziz", "вкусный"],
-        ["Achchiq", "горький"], ["Shirin", "сладкий"], ["Tuzli", "солёный"], ["Nordir", "кислый"], ["Issiq", "горячий"],
-        ["Sovuq", "холодный"], ["Guruch", "рис"], ["Go‘sht", "мясо"], ["Baliq", "рыба"], ["Tovuq", "курица"],
+        ["Achchiq", "горький"],         ["Shirin", "сладкий"], ["Tuzli", "солёный"], ["Nordon", "кислый"], ["Qovurilgan", "жареный"],
+        ["Qaynatilgan", "варёный"], ["Guruch", "рис"], ["Go‘sht", "мясо"], ["Lag‘mon", "лагман"], ["Tovuq", "курица"],
         ["Tuxum", "яйцо"], ["Zardob", "жёлток"], ["Pechenye", "печенье"], ["Konfet", "конфета"], ["Muzqaymoq", "мороженое"],
         ["Sous", "соус"], ["Un", "мука"], ["Bodroq", "холодец"], ["Sho‘rva", "суп"], ["Salat", "салат"],
         ["Choynak", "чайник"], ["Tarelka", "тарелка"], ["Kosа", "чашка"], ["Qo‘shiqlar", "ложка"], ["Vilka", "вилка"],
@@ -65,16 +65,16 @@ const stages = [
         ["Uy jihozi", "мебель"], ["Kreslo", "кресло"], ["Divan", "диван"], ["Yotoq", "кровать"], ["Shkaf", "шкаф"],
         ["Eski", "старый"], ["Yangi", "новый"], ["Zirak", "умный"], ["Ayrim", "некоторый"], ["Barcha", "все"],
         ["Tashqarida", "снаружи"], ["Ichida", "внутри"], ["Yonida", "рядом"], ["Orqasida", "сзади"], ["Oldida", "впереди"],
-        ["Ustida", "на"], ["Pastida", "под"], ["Ichkarida", "внутри"], ["Atrofida", "вокруг"], ["Yaqin", "близко"],
+        ["Ustida", "на"],         ["Pastida", "под"], ["Ichkarida", "внутри"], ["Atrofida", "вокруг"], ["Yaqin", "близко"],
         ["Uzoq", "далеко"], ["Tepada", "наверху"], ["Pastda", "внизу"], ["O‘ngda", "справа"], ["Chapda", "слева"],
-        ["Ko‘cha", "улица"], ["Avtoulov", "автомобиль"], ["Poyezd", "поезд"], ["Samolyot", "самолёт"], ["Kema", "корабль"],
+        ["Yo‘lak", "переулок"], ["Avtoulov", "автомобиль"], ["Poyezd", "поезд"], ["Samolyot", "самолёт"], ["Kema", "корабль"],
         ["Velosiped", "велосипед"], ["Taksi", "такси"], ["Metro", "метро"], ["Aeroport", "аэропорт"], ["Sutka", "сутки"],
         ["Hafta", "неделя"], ["Oy", "месяц"]
     ],
     [
-        ["His-tuyg‘u", "чувство"], ["Quvonch", "радость"], ["Qayg‘u", "печаль"], ["Xafa", "грустный"], ["Xursand", "счастливый"],
+        ["His-tuyg‘u", "чувство"], ["Hayrat", "удивление"], ["Qayg‘u", "печаль"], ["Xafa", "грустный"], ["Xursand", "счастливый"],
         ["Xavotir", "беспокойство"], ["Qo‘rquv", "страх"], ["G‘azab", "гнев"], ["Hayajon", "волнение"], ["Ishonch", "доверие"],
-        ["Begona", "чужой"], ["Yaqin", "близкий"], ["Mehribon", "добрый"], ["Yomon", "плохой"], ["Mehnatkash", "трудолюбивый"],
+        ["Begona", "чужой"], ["Sadoqatli", "верный"], ["Mehribon", "добрый"], ["Yomon", "плохой"], ["Mehnatkash", "трудолюбивый"],
         ["Dangasa", "ленивый"], ["Dalja", "смелый"], ["Xayol", "мечта"], ["Orzu", "желание"], ["Umr", "жизнь"],
         ["Kelajak", "будущее"], ["O‘tmiş", "прошлое"], ["Ishonish", "верить"], ["Yodlash", "запоминать"], ["Tushunish", "понимать"],
         ["Bilish", "знать"], ["Ko‘rish", "видеть"], ["Eshitish", "слышать"], ["Aytilish", "говорить"], ["So‘rash", "спрашивать"],
@@ -86,19 +86,19 @@ const stages = [
         ["G‘alaba", "победа"], ["Mag‘lubiyat", "поражение"], ["Musobaqa", "соревнование"], ["Murabbiy", "тренер"], ["Sog‘lom", "здоровый"],
         ["Mashq", "упражнение"], ["Zal", "зал"], ["Koptok", "мяч"], ["Darvoza", "ворота"], ["Futbol", "футбол"],
         ["Basketbol", "баскетбол"], ["Tennis", "теннис"], ["Shaxmat", "шахматы"], ["Velosport", "велоспорт"], ["Cho‘zilish", "растяжка"],
-        ["Tana", "тело"], ["Muskul", "мышца"], ["Kasallik", "болезнь"], ["Dori", "лекарство"], ["Shifokor", "врач"],
+        ["Tana", "тело"], ["Muskul", "мышца"], ["Sog‘lomlashtirish", "оздоровление"], ["Davolash", "лечение"], ["Hamshira", "медсестра"],
         ["Tibbiyot", "медицина"], ["Sog‘liq", "здоровье"], ["Uyqu", "сон"], ["Qofiya", "ритм"], ["Oziq", "пища"],
-        ["Vitamin", "витамин"], ["Suv", "вода"], ["Temir", "железо"], ["Yurish", "ходьба"], ["Dam olish", "отдых"],
+        ["Vitamin", "витамин"], ["Sovun", "мыло"], ["Temir", "железо"], ["Yurish", "ходьба"], ["Dam olish", "отдых"],
         ["Nafas", "дыхание"], ["Harorat", "температура"], ["Bosim", "давление"], ["Shimol", "север"], ["Janub", "юг"],
         ["Sharq", "восток"], ["G‘arb", "запад"]
     ],
     [
         ["Texnologiya", "технология"], ["Kompyuter", "компьютер"], ["Noutbuk", "ноутбук"], ["Planshet", "планшет"], ["Smartfon", "смартфон"],
         ["Ekran", "экран"], ["Klaviatura", "клавиатура"], ["Sichqoncha", "мышь"], ["Printer", "принтер"], ["Internet", "интернет"],
-        ["Sayt", "сайт"], ["Ilova", "приложение"], ["Xabar", "сообщение"], ["Dunyo", "мир"], ["Tarmoq", "сеть"],
+        ["Sayt", "сайт"], ["Ilova", "приложение"], ["Bildirishnoma", "уведомление"], ["Dunyo", "мир"], ["Tarmoq", "сеть"],
         ["Parol", "пароль"], ["Login", "логин"], ["Fayl", "файл"], ["Papka", "папка"], ["Ma’lumot", "данные"],
         ["Kamera", "камера"], ["Video", "видео"], ["Rasm", "фотография"], ["Mikrofon", "микрофон"], ["Ovoz", "звук"],
-        ["Akkaunt", "аккаунт"], ["Xabar", "уведомление"], ["Yangilik", "новость"], ["Yuklash", "загрузить"], ["Saqlash", "сохранить"],
+        ["Akkaunt", "аккаунт"], ["Ariza", "заявка"], ["Yangilik", "новость"], ["Yuklash", "загрузить"], ["Saqlash", "сохранить"],
         ["O‘chirish", "удалить"], ["Tahrirlash", "редактировать"], ["Yuborish", "отправить"], ["Qidirish", "поиск"], ["Xavfsizlik", "безопасность"],
         ["Kod", "код"], ["Dastur", "программа"], ["Server", "сервер"], ["Zaxira", "резервная копия"], ["Yangilash", "обновить"],
         ["Ulash", "подключить"], ["Uzish", "отключить"], ["Quvvat", "заряд"], ["Kabel", "кабель"], ["Signal", "сигнал"]
@@ -107,10 +107,10 @@ const stages = [
         ["Madaniyat", "культура"], ["San’at", "искусство"], ["Musiqa", "музыка"], ["Qo‘shiq", "песня"], ["Ashulachi", "певец"],
         ["Teatr", "театр"], ["Kino", "кино"], ["Aktyor", "актёр"], ["Rejissyor", "режиссёр"], ["Tasvir", "образ"],
         ["Rassom", "художник"], ["Kartina", "картина"], ["Haykal", "скульптура"], ["Muzey", "музей"], ["Ko‘rgazma", "выставка"],
-        ["Klassik", "классический"], ["Zamonaviy", "современный"], ["Adabiyot", "литература"], ["She’r", "стихотворение"], ["Roman", "роман"],
+        ["Klassik", "классический"], ["Zamonaviy", "современный"], ["Tilshunoslik", "языкознание"], ["She’r", "стихотворение"], ["Roman", "роман"],
         ["Qissa", "повесть"], ["Muallif", "автор"], ["Shoir", "поэт"], ["Gazeta", "газета"], ["Jurnal", "журнал"],
-        ["Radio", "радио"], ["Televizor", "телевизор"], ["Dastur", "программа"], ["Yangilik", "новость"], ["Intervyu", "интервью"],
-        ["Sahnа", "сцена"], ["Tomosha", "зрелище"], ["Kamera", "камера"], ["Montaj", "монтаж"], ["Ssenariy", "сценарий"],
+        ["Radio", "радио"], ["Televizor", "телевизор"], ["Tadbir", "мероприятие"], ["Hujjatli film", "документальный фильм"], ["Intervyu", "интервью"],
+        ["Sahnа", "сцена"], ["Tomosha", "зрелище"], ["Yoritgich", "осветительный прибор"], ["Montaj", "монтаж"], ["Ssenariy", "сценарий"],
         ["Navo", "мелодия"], ["Ritm", "ритм"], ["Qo‘rqinchli", "страшный"], ["Kulgili", "смешной"], ["Hayajonli", "увлекательный"],
         ["Tarixiy", "исторический"], ["Fantaziya", "фантазия"], ["Shevalar", "языки"], ["Madhiya", "гимн"], ["Turizm", "туризм"],
         ["Sayohat", "путешествие"], ["Safar", "поездка"], ["Pasport", "паспорт"], ["Mehmonxona", "гостиница"], ["Xarita", "карта"],
@@ -121,24 +121,24 @@ const stages = [
         ["Qishloq", "деревня"], ["Shahar", "город"], ["Viloyat", "область"], ["Mintaqa", "регион"], ["Poytaxt", "столица"],
         ["Prezident", "президент"], ["Hukumat", "правительство"], ["Parlament", "парламент"], ["Saylov", "выборы"], ["Fuqarо", "гражданин"],
         ["Vazir", "министр"], ["Bosh vazir", "премьер-министр"], ["Sud", "суд"], ["Sudya", "судья"], ["Advokat", "адвокат"],
-        ["Politsiya", "полиция"], ["Jamoat", "общественность"], ["Konstitutsiya", "конституция"], ["Soliq", "налог"], ["Byudjet", "бюджет"],
+        ["Jinoyatchilik", "преступность"], ["Aholi", "население"], ["Konstitutsiya", "конституция"], ["Soliq", "налог"], ["Byudjet", "бюджет"],
         ["Soliqchi", "налоговый инспектор"], ["Iqtisodiyot", "экономика"], ["Savdo", "торговля"], ["Eksport", "экспорт"], ["Import", "импорт"],
-        ["Korxona", "предприятие"], ["Fabrika", "фабрика"], ["Zavod", "завод"], ["Bozor", "рынок"], ["Narx", "цена"],
+        ["Korxona", "предприятие"], ["Fabrika", "фабрика"], ["Zavod", "завод"], ["Ulgurji savdo", "оптовая торговля"], ["Tannarx", "себестоимость"],
         ["Inflyatsiya", "инфляция"], ["Valyuta", "валюта"], ["Depozit", "депозит"], ["Kredit", "кредит"], ["Daromad", "доход"],
-        ["Xarajat", "расход"], ["Jami", "итого"], ["Foiz", "процент"], ["Sug‘urta", "страховка"], ["Soliq to‘lash", "платить налоги"],
-        ["Nazorat", "контроль"], ["Hamjamiyat", "сообщество"], ["Taraqqiyot", "развитие"], ["Xavfsizlik", "безопасность"], ["Tinchlik", "мир"]
+        ["Xarajat", "расход"], ["Jami", "итого"], ["Barqarorlik", "стабильность"], ["Sug‘urta", "страховка"], ["Soliq to‘lash", "платить налоги"],
+        ["Nazorat", "контроль"], ["Hamjamiyat", "сообщество"], ["Taraqqiyot", "развитие"], ["Daxlsizlik", "неприкосновенность"], ["Hamjihatlik", "сплочённость"]
     ],
     [
-        ["Ta’lim", "образование"], ["Maktab", "школа"], ["Litsey", "лицей"], ["Universitet", "университет"], ["Institut", "институт"],
-        ["Talaba", "студент"], ["Talaba xonasi", "общежитие"], ["O‘qituvchi", "преподаватель"], ["Professor", "профессор"], ["Sinf", "класс"],
+        ["Ta’lim", "образование"], ["Akademiya", "академия"], ["Litsey", "лицей"], ["Universitet", "университет"], ["Institut", "институт"],
+        ["Talaba", "студент"], ["Talaba xonasi", "общежитие"], ["Tarbiyachi", "воспитатель"], ["Professor", "профессор"], ["Sinf", "класс"],
         ["Dars", "урок"], ["Imtihon", "экзамен"], ["Baho", "оценка"], ["Diplom", "диплом"], ["Sertifikat", "сертификат"],
-        ["Mavzu", "тема"], ["Darslik", "учебник"], ["Daftar", "тетрадь"], ["Qalam", "ручка"], ["Qoralama", "черновик"],
+        ["Mavzu", "тема"], ["Darslik", "учебник"], ["Qog‘oz", "бумага"], ["Chizg‘ich", "линейка"], ["Qoralama", "черновик"],
         ["Tadqiqot", "исследование"], ["Fan", "наука"], ["Matematika", "математика"], ["Fizika", "физика"], ["Kimyo", "химия"],
         ["Biologiya", "биология"], ["Tarix", "история"], ["Geografiya", "география"], ["Iqtisod", "экономика"], ["Grammatika", "грамматика"],
-        ["Til", "язык"], ["Adabiyot", "литература"], ["Maqola", "статья"], ["Topshiriq", "задание"], ["Loyiha", "проект"],
-        ["Hisobot", "отчёт"], ["Ta’rif", "определение"], ["Misol", "пример"], ["Masala", "задача"], ["Hisoblash", "вычислять"],
+        ["Til", "язык"], ["Tilshunoslik ilmi", "лингвистика"], ["Maqola", "статья"], ["Topshiriq", "задание"], ["Loyiha", "проект"],
+        ["Ma’ruza", "доклад"], ["Ta’rif", "определение"], ["Misol", "пример"], ["Masala", "задача"], ["Hisoblash", "вычислять"],
         ["Uchirish", "вычитать"], ["Qo‘shish", "складывать"], ["Ko‘paytirish", "умножать"], ["Bo‘lish", "делить"], ["Tenglik", "равенство"],
-        ["Foiz", "процент"], ["Son", "число"], ["Nol", "ноль"], ["Bir", "один"], ["Ming", "тысяча"]
+        ["O‘nlik kasr", "десятичная дробь"], ["Son", "число"], ["Nol", "ноль"], ["Bir", "один"], ["Ming", "тысяча"]
     ],
     [
         ["Kelish", "приходить"], ["Ketish", "уходить"], ["O‘tirmoq", "сидеть"], ["Turmoq", "стоять"], ["Yotmoq", "лежать"],
@@ -174,17 +174,116 @@ stages.forEach((stage, index) => {
     }
 });
 
-const STAGE_REWARD = 5000;
-const PAYMENT_AMOUNT = 100000;
+stages.push(
+    [
+        ["Uchish darvozasi", "выход на посадку"], ["Qo‘l yuki", "ручная кладь"], ["Parvozga chiqish", "посадка на рейс"],
+        ["Jo‘nash vaqti", "время отправления"], ["Qo‘nish vaqti", "время посадки"], ["Yuk topshirish joyi", "стойка регистрации багажа"],
+        ["O‘rindiq raqami", "номер места"], ["Borish-kelish chiptasi", "билет туда и обратно"], ["Poyezd jadvali", "расписание поездов"],
+        ["Yo‘l haqi", "стоимость проезда"], ["Kutish zali", "зал ожидания"], ["Chegaradan o‘tish", "пересечение границы"],
+        ["Viza olish", "получение визы"], ["Safar sug‘urtasi", "страховка путешествия"], ["Mehmonxonaga joylashish", "заселение в гостиницу"],
+        ["Bo‘sh xona bormi?", "Есть свободный номер?"], ["Qaytish sanasi", "дата возвращения"], ["Aviachiptani almashtirish", "обмен авиабилета"],
+        ["Bagajni olish", "получение багажа"], ["Yo‘lovchilar oqimi", "поток пассажиров"]
+    ],
+    [
+        ["Oylik maosh", "ежемесячная зарплата"], ["Ishga qabul qilish", "приём на работу"], ["Mehnat shartnomasi", "трудовой договор"],
+        ["Sinov muddati", "испытательный срок"], ["Ish tajribasi", "опыт работы"], ["Lavozim majburiyatlari", "должностные обязанности"],
+        ["Malaka oshirish", "повышение квалификации"], ["Masofaviy ish", "удалённая работа"], ["Ish yuklamasi", "рабочая нагрузка"],
+        ["Muddatidan oldin", "досрочно"], ["Topshiriqni bajarish", "выполнить поручение"], ["Natijalarni baholash", "оценить результаты"],
+        ["Rahbariyat bilan uchrashuv", "встреча с руководством"], ["Xizmat safari", "служебная командировка"], ["Mehnat ta’tili", "трудовой отпуск"],
+        ["Ish jadvalini o‘zgartirish", "изменить рабочий график"], ["Hamkasb bilan maslahatlashmoq", "посоветоваться с коллегой"],
+        ["Faoliyat samaradorligi", "эффективность деятельности"], ["Ishdan bo‘shatish", "увольнение"], ["Vazifalarni taqsimlash", "распределение обязанностей"]
+    ],
+    [
+        ["Qon bosimini o‘lchamoq", "измерить кровяное давление"], ["Qabulga yozilmoq", "записаться на приём"], ["Tibbiy ko‘rik", "медицинский осмотр"],
+        ["Allergik reaksiya", "аллергическая реакция"], ["Nojo‘ya ta’sir", "побочный эффект"], ["Retsept bo‘yicha", "по рецепту"],
+        ["Kuniga ikki mahal", "два раза в день"], ["Tana harorati ko‘tarildi", "поднялась температура тела"], ["Bel og‘rig‘i", "боль в пояснице"],
+        ["Tomoq og‘rig‘i", "боль в горле"], ["Ko‘rikdan o‘tmoq", "пройти обследование"], ["Tez yordam chaqirmoq", "вызвать скорую помощь"],
+        ["Sog‘ayish davri", "период выздоровления"], ["Yuqumli kasallik", "инфекционное заболевание"], ["Surunkali kasallik", "хроническое заболевание"],
+        ["Qon tahlili", "анализ крови"], ["Tibbiy ma’lumotnoma", "медицинская справка"], ["Shifoxonaga yotqizmoq", "госпитализировать"],
+        ["Dori vositasini qabul qilmoq", "принимать лекарственное средство"], ["Nafas olish qiyinlashdi", "стало трудно дышать"]
+    ],
+    [
+        ["Menimcha, bu to‘g‘ri", "По-моему, это верно"], ["Fikringizga qo‘shilaman", "Я согласен с вашим мнением"],
+        ["Bunga ishonchim komil emas", "Я в этом не уверен"], ["Boshqa tomondan qaraganda", "С другой стороны"],
+        ["Sababini tushuntirib bera olasizmi?", "Можете объяснить причину?"], ["Masalaga qaytamiz", "Вернёмся к вопросу"],
+        ["Bu muhim ahamiyatga ega", "Это имеет важное значение"], ["E’tibor qaratmoq", "обратить внимание"],
+        ["Xulosa qilib aytganda", "подводя итог"], ["Dalillarni ko‘rib chiqamiz", "рассмотрим доказательства"],
+        ["Nuqtai nazarimni bildirmoqchiman", "Я хочу выразить свою точку зрения"], ["Rozilik bildirmoq", "выразить согласие"],
+        ["Qarshi fikr bildirmoq", "возразить"], ["Men bunga shubha qilaman", "Я в этом сомневаюсь"],
+        ["Bu masalani aniqlashtirish kerak", "Этот вопрос нужно уточнить"], ["Noto‘g‘ri tushunibman", "Я неправильно понял"],
+        ["Tafsilotlarni yuboring", "Отправьте подробности"], ["Xabaringizni oldim", "Я получил ваше сообщение"],
+        ["Javobingizni kutaman", "Буду ждать вашего ответа"], ["Siz bilan bog‘lanaman", "Я с вами свяжусь"]
+    ],
+    [
+        ["Daromad solig‘i", "подоходный налог"], ["Bank o‘tkazmasi", "банковский перевод"], ["Hisob raqamidan yechmoq", "снять со счёта"],
+        ["To‘lov muddati", "срок оплаты"], ["Qarzdorlikni qoplamoq", "погасить задолженность"], ["Mablag‘ ajratmoq", "выделить средства"],
+        ["Xarajatlar smetasi", "смета расходов"], ["Yillik daromad", "годовой доход"], ["Foyda marjasi", "маржа прибыли"],
+        ["Narxni kelishmoq", "договориться о цене"], ["Oldindan to‘lov", "предоплата"], ["To‘lovni tasdiqlash", "подтвердить оплату"],
+        ["Hisob-fakturani yubormoq", "отправить счёт-фактуру"], ["Soliq deklaratsiyasi", "налоговая декларация"],
+        ["Moliyaviy hisobot", "финансовый отчёт"], ["Valyuta kursi", "обменный курс"], ["Naqd pulsiz hisob-kitob", "безналичный расчёт"],
+        ["Qaytariladigan summa", "сумма к возврату"], ["Qo‘shimcha to‘lov", "дополнительная плата"], ["Shartnoma shartlari", "условия договора"]
+    ],
+    [
+        ["Ilmiy maqola", "научная статья"], ["Manbalarni tahlil qilish", "анализировать источники"], ["Izlanish olib bormoq", "проводить исследование"],
+        ["Nazariy bilim", "теоретические знания"], ["Amaliy ko‘nikma", "практический навык"], ["O‘quv dasturi", "учебная программа"],
+        ["Dars mashg‘uloti", "учебное занятие"], ["Mustaqil ish", "самостоятельная работа"], ["Yakuniy imtihon", "итоговый экзамен"],
+        ["Kirish imtihoni", "вступительный экзамен"], ["Imtihon topshirmoq", "сдавать экзамен"], ["Natijalarni e’lon qilmoq", "объявить результаты"],
+        ["Baholash mezoni", "критерий оценки"], ["Topshirish muddati", "срок сдачи"], ["Grant asosida o‘qimoq", "учиться на гранте"],
+        ["Ilmiy rahbar", "научный руководитель"], ["Ma’lumotlarni solishtirmoq", "сравнить данные"], ["Xatolarni tahlil qilish", "анализировать ошибки"],
+        ["Qo‘shimcha mashg‘ulot", "дополнительное занятие"], ["Bilim darajasi", "уровень знаний"]
+    ],
+    [
+        ["Iqlim o‘zgarishi", "изменение климата"], ["Qayta tiklanuvchi energiya", "возобновляемая энергия"], ["Chiqindilarni saralash", "сортировка отходов"],
+        ["Havoning ifloslanishi", "загрязнение воздуха"], ["Suv resurslarini tejash", "экономить водные ресурсы"], ["Tabiiy ofat", "стихийное бедствие"],
+        ["Yer unumdorligi", "плодородие почвы"], ["Biologik xilma-xillik", "биологическое разнообразие"], ["Energiya samaradorligi", "энергоэффективность"],
+        ["Muqobil yoqilg‘i", "альтернативное топливо"], ["Ekologik muvozanat", "экологическое равновесие"], ["Atrof-muhitni muhofaza qilish", "охрана окружающей среды"],
+        ["Dengiz sathining ko‘tarilishi", "повышение уровня моря"], ["O‘rmonlarni tiklash", "восстановление лесов"], ["Issiqxona gazlari", "парниковые газы"],
+        ["Qurg‘oqchilik xavfi", "риск засухи"], ["Elektr energiyasini tejash", "экономить электроэнергию"], ["Tabiiy yashash muhiti", "естественная среда обитания"],
+        ["Suv toshqini", "наводнение"], ["Atrof-muhitga ta’sir", "воздействие на окружающую среду"]
+    ],
+    [
+        ["Qonun kuchga kirmoq", "закон вступает в силу"], ["Qonun loyihasi", "законопроект"], ["Huquqiy maslahat", "юридическая консультация"],
+        ["Shaxsni tasdiqlovchi hujjat", "документ, удостоверяющий личность"], ["Shartnomani bekor qilmoq", "расторгнуть договор"],
+        ["Ariza topshirmoq", "подать заявление"], ["Murojaatni ko‘rib chiqmoq", "рассмотреть обращение"], ["Qaror qabul qilmoq", "принять решение"],
+        ["Rasmiy ruxsatnoma", "официальное разрешение"], ["Belgilangan tartibda", "в установленном порядке"],
+        ["Qonun talablariga rioya qilmoq", "соблюдать требования закона"], ["Javobgarlikka tortmoq", "привлечь к ответственности"],
+        ["Guvoh sifatida", "в качестве свидетеля"], ["Da’vo arizasi", "исковое заявление"], ["Dalil keltirmoq", "представить доказательство"],
+        ["Huquq va majburiyatlar", "права и обязанности"], ["Ijara shartnomasi", "договор аренды"], ["Mulk huquqi", "право собственности"],
+        ["Shaxsiy ma’lumotlarni himoya qilish", "защита персональных данных"], ["Murojaat qilish tartibi", "порядок обращения"]
+    ],
+    [
+        ["Sun’iy intellekt", "искусственный интеллект"], ["Mashinaviy o‘rganish", "машинное обучение"], ["Ma’lumotlar bazasi", "база данных"],
+        ["Tarmoq xavfsizligi", "безопасность сети"], ["Shifrlash algoritmi", "алгоритм шифрования"], ["Hisoblash quvvati", "вычислительная мощность"],
+        ["Bulutli saqlash", "облачное хранилище"], ["Foydalanuvchi interfeysi", "пользовательский интерфейс"], ["Dasturiy ta’minot", "программное обеспечение"],
+        ["Tizim yangilanishi", "обновление системы"], ["Nosozlikni bartaraf etmoq", "устранить неисправность"],
+        ["Qurilmani qayta ishga tushirmoq", "перезагрузить устройство"], ["Zaxira nusxasini tiklash", "восстановить резервную копию"],
+        ["Ma’lumotlarni uzatish", "передача данных"], ["Sun’iy yo‘ldosh aloqasi", "спутниковая связь"], ["Raqamli imzo", "цифровая подпись"],
+        ["Sensorli ekran", "сенсорный экран"], ["Ovozli buyruq", "голосовая команда"], ["Tahlil natijasi", "результат анализа"],
+        ["Xatolik kodi", "код ошибки"]
+    ],
+    [
+        ["Qarorimni o‘zgartirdim", "Я изменил своё решение"], ["Vaziyatga moslashmoq", "адаптироваться к ситуации"],
+        ["Imkoniyatdan foydalanmoq", "воспользоваться возможностью"], ["Mas’uliyatni o‘z zimmasiga olmoq", "взять на себя ответственность"],
+        ["Oldindan ogohlantirmoq", "предупредить заранее"], ["Kutilmagan holat", "непредвиденная ситуация"],
+        ["Ishni kechiktirmasdan tugatmoq", "закончить работу без задержки"], ["Vaqtinchalik yechim", "временное решение"],
+        ["Uzoq muddatli reja", "долгосрочный план"], ["Tajriba almashmoq", "обмениваться опытом"],
+        ["Fikrni dalillar bilan asoslamoq", "обосновать мнение доказательствами"], ["Murosaga kelmoq", "прийти к компромиссу"],
+        ["Kutilgan natijaga erishmoq", "достичь ожидаемого результата"], ["Sharoitni hisobga olmoq", "учесть обстоятельства"],
+        ["Vazifani taqsimlamoq", "распределить задачу"], ["Xulosaga kelmoq", "прийти к выводу"],
+        ["Maqsadga muvofiq", "целесообразный"], ["Bevosita ta’sir ko‘rsatmoq", "оказать непосредственное влияние"],
+        ["O‘z vaqtida xabar bermoq", "сообщить своевременно"], ["Ehtimoliy xavfni oldindan baholamoq", "заранее оценить возможный риск"]
+    ]
+);
 
 const defaultState = {
-    balance: 0,
+    silverCoins: 0,
     activeStage: 0,
     completedStages: [],
+    perfectStages: [],
     learned: [],
-    earningRuns: 0,
+    certificateSent: false,
+    certificateName: "",
     sound: true,
-    paymentPaid: false
 };
 
 let state = loadState();
@@ -212,18 +311,30 @@ homeContactAudio.addEventListener("click", () => {
 
 function loadState() {
     try {
-        return { ...defaultState, ...JSON.parse(localStorage.getItem("ruschaQadamState") || "{}") };
+        const saved = JSON.parse(localStorage.getItem("ruschaQadamState") || "{}");
+        const loaded = { ...defaultState, ...saved };
+        loaded.silverCoins = Number.isInteger(saved.silverCoins)
+            ? Math.min(100, Math.max(0, saved.silverCoins))
+            : 0;
+        loaded.completedStages = Array.isArray(saved.completedStages) ? saved.completedStages : [];
+        loaded.perfectStages = Array.isArray(saved.perfectStages) ? saved.perfectStages : [];
+        loaded.learned = Array.isArray(saved.learned) ? saved.learned : [];
+        loaded.certificateSent = saved.certificateSent === true;
+        loaded.certificateName = typeof saved.certificateName === "string" ? saved.certificateName : "";
+        loaded.activeStage = Number.isInteger(saved.activeStage)
+            ? Math.min(stages.length - 1, Math.max(0, saved.activeStage))
+            : 0;
+        delete loaded.balance;
+        delete loaded.earningRuns;
+        delete loaded.paymentPaid;
+        return loaded;
     } catch {
-        return { ...defaultState };
+        return { ...defaultState, completedStages: [], perfectStages: [], learned: [] };
     }
 }
 
 function saveState() {
     localStorage.setItem("ruschaQadamState", JSON.stringify(state));
-}
-
-function formatMoney(amount) {
-    return `${amount.toLocaleString("uz-UZ")} so‘m`;
 }
 
 function showToast(message) {
@@ -235,8 +346,7 @@ function showToast(message) {
 }
 
 function isStageUnlocked(stageIndex) {
-    if (stageIndex <= 2) return stageIndex === 0 || state.completedStages.includes(stageIndex - 1);
-    return state.completedStages.includes(stageIndex - 1) && state.paymentPaid;
+    return stageIndex === 0 || state.completedStages.includes(stageIndex - 1);
 }
 
 function renderStages() {
@@ -245,10 +355,16 @@ function renderStages() {
         const button = document.createElement("button");
         const unlocked = isStageUnlocked(index);
         const complete = state.completedStages.includes(index);
+        const earned = state.perfectStages.includes(index);
         button.type = "button";
-        button.className = `stage-tab${index === state.activeStage ? " active" : ""}${!unlocked ? " locked" : ""}`;
-        button.innerHTML = `${!unlocked ? '<span class="lock">🔒</span>' : complete ? '<span>✓ </span>' : ""}${index + 1}-bosqich`;
+        button.className = `stage-tab${index === state.activeStage ? " active" : ""}${!unlocked || earned ? " locked" : ""}`;
+        button.disabled = !unlocked || earned;
+        button.innerHTML = `${earned ? "🏆 " : !unlocked ? '<span class="lock">🔒</span>' : complete ? "<span>✓ </span>" : ""}${index + 1}-bosqich`;
         button.addEventListener("click", () => {
+            if (earned) {
+                showToast("Bu bosqich mukammal o‘tilgan, qayta o‘ynab bo‘lmaydi");
+                return;
+            }
             if (!unlocked) {
                 showToast("Avval oldingi bosqichni to‘liq tugating");
                 return;
@@ -271,21 +387,24 @@ function renderStages() {
 }
 
 function openStage(index) {
+    if (!isStageUnlocked(index) || state.perfectStages.includes(index)) {
+        showToast(state.perfectStages.includes(index)
+            ? "Bu bosqich mukammal o‘tilgan, qayta o‘ynab bo‘lmaydi"
+            : "Avval oldingi bosqichni to‘liq tugating");
+        return;
+    }
     state.activeStage = index;
     wordIndex = 0;
     stageInRunMistake = false;
     saveState();
     renderStages();
     renderWord();
-
-    if (index >= 3 && !state.paymentPaid) {
-        setTimeout(() => $("#paymentModal").showModal(), 300);
-    }
 }
 
 function renderWord() {
     const [uzbek] = stages[state.activeStage][wordIndex];
     const wordTotal = stages[state.activeStage].length;
+    const earned = state.perfectStages.includes(state.activeStage);
     $("#uzbekWord").textContent = uzbek;
     $("#wordCounter").textContent = wordIndex + 1;
     $("#wordTotal").textContent = wordTotal;
@@ -293,9 +412,12 @@ function renderWord() {
     $("#progressFill").style.width = `${((wordIndex + 1) / wordTotal) * 100}%`;
     $("#revealButton").hidden = true;
     $("#correctButton").hidden = true;
-    setStatus("Tayyor");
+    setStatus(earned ? "Bu bosqich mukammal o‘tilgan" : "Tayyor");
     $("#micButton").classList.remove("listening");
-    $("#micLabel").textContent = gameStarted ? "Qayta tinglash" : "O‘yinni boshlash";
+    $("#micButton").disabled = earned;
+    $("#micLabel").textContent = earned
+        ? "Mukofot olingan"
+        : gameStarted ? "Qayta tinglash" : "O‘yinni boshlash";
 }
 
 function setStatus(text, type = "") {
@@ -334,17 +456,32 @@ function levenshtein(a, b) {
 
 function isSpokenMatch(spoken, expected) {
     if (!spoken || !expected) return false;
-    const words = spoken.split(" ");
-    return words.some((word) => {
+    const spokenWords = normalize(spoken).split(" ");
+    const expectedWords = normalize(expected).split(" ");
+
+    const matchesWord = (spokenWord, expectedWord) => {
         if (
-            word === expected
-            || word.includes(expected)
-            || (word.length >= expected.length - 1 && expected.includes(word))
+            spokenWord === expectedWord
+            || spokenWord.includes(expectedWord)
+            || (spokenWord.length >= expectedWord.length - 1 && expectedWord.includes(spokenWord))
         ) return true;
-        const distance = levenshtein(word, expected);
-        const allowed = expected.length <= 5 ? 1 : Math.min(3, Math.floor(expected.length * 0.3));
+        const distance = levenshtein(spokenWord, expectedWord);
+        const allowed = expectedWord.length <= 5 ? 1 : Math.min(3, Math.floor(expectedWord.length * 0.3));
         return distance <= allowed;
-    });
+    };
+
+    if (expectedWords.length === 1) {
+        return spokenWords.some((word) => matchesWord(word, expectedWords[0]));
+    }
+
+    let expectedIndex = 0;
+    for (const word of spokenWords) {
+        if (matchesWord(word, expectedWords[expectedIndex])) {
+            expectedIndex += 1;
+            if (expectedIndex === expectedWords.length) return true;
+        }
+    }
+    return false;
 }
 
 function speakRussian() {
@@ -452,6 +589,10 @@ async function refreshMicrophoneList(preferPermission = false) {
 }
 
 async function startListening() {
+    if (state.perfectStages.includes(state.activeStage)) {
+        showToast("Bu bosqich mukammal o‘tilgan, qayta o‘ynab bo‘lmaydi");
+        return;
+    }
     if (recognizing) return;
     if (!window.isSecureContext) {
         setStatus("Telefon uchun HTTPS sayt kerak. GitHub Pages yoki HTTPS hostingdan oching.", "error");
@@ -698,27 +839,29 @@ function goToNextWord() {
 
 function finishStage() {
     const stageIndex = state.activeStage;
-    const alreadyCompleted = state.completedStages.includes(stageIndex);
-    if (!stageInRunMistake && !alreadyCompleted) {
-        state.balance += STAGE_REWARD;
-        state.earningRuns += 1;
-        if (!state.completedStages.includes(stageIndex)) state.completedStages.push(stageIndex);
-        saveState();
-        renderAll();
-        showResult(
-            "🎉",
-            "Mukammal urinish!",
-            `${stages[stageIndex].length} ta so‘zni bitta urinishda aytdingiz. Qutichaga ${formatMoney(STAGE_REWARD)} qo‘shildi.`,
-            true
-        );
+    const alreadyEarned = state.perfectStages.includes(stageIndex);
+    const perfectRun = !stageInRunMistake;
+    if (!state.completedStages.includes(stageIndex)) state.completedStages.push(stageIndex);
+
+    let earnedCoins = 0;
+    if (perfectRun && !alreadyEarned && state.silverCoins < 100) {
+        state.perfectStages.push(stageIndex);
+        earnedCoins = Math.min(10, 100 - state.silverCoins);
+        state.silverCoins += earnedCoins;
+    }
+
+    saveState();
+    renderAll();
+
+    if (perfectRun && earnedCoins > 0) {
+        const reachedGoal = state.silverCoins >= 100;
+        const message = `${stages[stageIndex].length} ta so‘zni xatosiz aytdingiz. Qutichaga ${earnedCoins} ta kumush tanga qo‘shildi (${state.silverCoins}/100).`
+            + (reachedGoal ? " 50 000 so‘mlik vaucher sertifikati tayyor!" : "");
+        showResult("🏆", "Mukammal urinish!", message, true);
+    } else if (perfectRun) {
+        showResult("🌟", "Xatosiz yakunladingiz!", "Bu bosqich uchun tanga oldin berilgan yoki 100 tangalik mukofot chegarasiga yetgansiz.", false);
     } else {
-        if (!state.completedStages.includes(stageIndex)) state.completedStages.push(stageIndex);
-        saveState();
-        renderAll();
-        const message = alreadyCompleted
-            ? "Bu bosqich oldin o‘tilgan. Mashqda pul berilmaydi."
-            : "Mashq qilindingiz, ammo xato bo‘lgan urinish uchun pul berilmadi.";
-        showResult("📘", "Bosqich yakunlandi", message, false);
+        showResult("📘", "Bosqich yakunlandi", "Bu urinishda xato bo‘ldi, shuning uchun tanga berilmadi. Bosqichni qayta mashq qilishingiz mumkin.", false);
     }
 }
 
@@ -726,7 +869,12 @@ function showResult(icon, title, text, earned) {
     $("#resultIcon").textContent = icon;
     $("#resultTitle").textContent = title;
     $("#resultText").textContent = text;
-    $("#resultButton").textContent = earned ? "Keyingi bosqich" : "Xarita bo‘yicha mashq";
+    const hasNextStage = state.activeStage < stages.length - 1
+        && isStageUnlocked(state.activeStage + 1)
+        && !state.perfectStages.includes(state.activeStage + 1);
+    $("#resultButton").textContent = state.silverCoins >= 100 && !state.certificateSent
+        ? "Sertifikatni rasmiylashtirish"
+        : hasNextStage ? "Keyingi bosqich" : earned ? "Yakunlash" : "Qayta mashq qilish";
     $("#resultModal").showModal();
 }
 
@@ -750,18 +898,23 @@ function renderWords() {
 }
 
 function renderWallet() {
-    $("#sidebarBalance").textContent = formatMoney(state.balance);
-    $("#walletBalance").textContent = formatMoney(state.balance);
-    $("#walletProgress").style.width = `${Math.min((state.balance / 50000) * 100, 100)}%`;
+    $("#sidebarBalance").textContent = `${state.silverCoins} / 100`;
+    $("#walletBalance").textContent = `${state.silverCoins} / 100`;
+    $("#walletProgress").style.width = `${state.silverCoins}%`;
     $("#completedStages").textContent = state.completedStages.length;
     $("#learnedWords").textContent = state.learned.length;
-    $("#earningRuns").textContent = state.earningRuns;
-    $("#withdrawButton").disabled = state.balance < 50000;
+    $("#perfectStages").textContent = state.perfectStages.length;
+    $("#certificateButton").disabled = state.silverCoins < 100 || state.certificateSent;
+    $("#certificateButton").textContent = state.certificateSent
+        ? "Sertifikat tekshiruvga yuborildi"
+        : state.silverCoins >= 100 ? "Sertifikatni olish" : "Sertifikat 100 tangada ochiladi";
 
-    if (state.balance >= 50000) {
-        $("#walletHint").textContent = "Kartaga o‘tkazishga tayyor";
+    if (state.certificateSent) {
+        $("#walletHint").textContent = "Sertifikat Telegramga yuborildi; mukofot telefon orqali tasdiqlanadi";
+    } else if (state.silverCoins >= 100) {
+        $("#walletHint").textContent = "50 000 so‘mlik vaucher tayyor — sertifikatni yuboring";
     } else {
-        $("#walletHint").textContent = `${formatMoney(50000 - state.balance)} qoldi — 50 000 so‘mgacha`;
+        $("#walletHint").textContent = `${100 - state.silverCoins} ta tanga qoldi — 100 tangada 50 000 so‘mlik vaucher`;
     }
 }
 
@@ -783,26 +936,50 @@ function renderAll() {
     renderWallet();
 }
 
-async function requestWithdrawal() {
-    if (state.balance < 50000) {
-        showToast("Kartaga o‘tkazish uchun kamida 50 000 so‘m kerak");
+function openCertificateModal() {
+    if (state.silverCoins < 100 || state.certificateSent) return;
+    $("#certificateName").value = state.certificateName;
+    $("#certificateStatus").textContent = "PDF sertifikat Telegram botga tekshiruv uchun yuboriladi.";
+    $("#certificateModal").showModal();
+}
+
+async function sendCertificate(event) {
+    event.preventDefault();
+    if (state.silverCoins < 100 || state.certificateSent) return;
+
+    const name = $("#certificateName").value.trim();
+    if (name.length < 2) {
+        $("#certificateStatus").textContent = "Ism-familiyani kiriting.";
         return;
     }
 
+    const button = $("#sendCertificateButton");
+    button.disabled = true;
+    $("#certificateStatus").textContent = "Sertifikat Telegramga yuborilmoqda...";
     try {
-        const response = await fetch("/api/payout/request", {
+        const response = await fetch("/api/certificate/send", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amount: state.balance })
+            body: JSON.stringify({ name, silverCoins: state.silverCoins })
         });
-        const result = await response.json();
-        if (response.ok) {
-            showToast(result.message || "To‘lov so‘rovi yuborildi");
-            return;
+        let result;
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error("Serverdan noto‘g‘ri javob keldi. Keyinroq qayta urinib ko‘ring.");
         }
-        showToast(result.error || "To‘lovni boshlash mumkin emas");
-    } catch {
-        showToast("Real to‘lov serveri ulanmagan");
+        if (!response.ok) throw new Error(result.error || "Sertifikatni yuborib bo‘lmadi.");
+
+        state.certificateName = name;
+        state.certificateSent = true;
+        saveState();
+        $("#certificateModal").close();
+        renderWallet();
+        showToast("Sertifikat Telegramga yuborildi. Mukofot uchun telefon qiling.");
+    } catch (error) {
+        $("#certificateStatus").textContent = error.message || "Serverga ulanib bo‘lmadi. Keyinroq qayta urinib ko‘ring.";
+    } finally {
+        button.disabled = false;
     }
 }
 
@@ -822,7 +999,9 @@ $("#micSelect").addEventListener("change", () => {
 $("#listenButton").addEventListener("click", speakRussian);
 $("#revealButton").addEventListener("click", revealAnswer);
 $("#correctButton").addEventListener("click", handleCorrect);
-$("#withdrawButton").addEventListener("click", requestWithdrawal);
+$("#certificateButton").addEventListener("click", openCertificateModal);
+$("#certificateClose").addEventListener("click", () => $("#certificateModal").close());
+$("#certificateForm").addEventListener("submit", sendCertificate);
 $("#soundToggle").addEventListener("click", () => {
     state.sound = !state.sound;
     $("#soundIcon").textContent = state.sound ? "🔊" : "🔇";
@@ -830,48 +1009,31 @@ $("#soundToggle").addEventListener("click", () => {
 });
 $("#wordStageSelect").addEventListener("change", renderWords);
 
-$("#paymentForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    try {
-        const response = await fetch("/api/payment/create", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amount: PAYMENT_AMOUNT })
-        });
-        if (response.ok) {
-            const payment = await response.json();
-            if (payment.checkoutUrl) {
-                window.location.assign(payment.checkoutUrl);
-                return;
-            }
-        }
-    } catch {}
-
-    if (location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.hostname === "10.30.151.7") {
-        state.paymentPaid = true;
-        saveState();
-        $("#paymentModal").close();
-        showToast("Demo to‘lov tasdiqlandi");
-        openStage(state.activeStage);
-    } else {
-        showToast("Real Payme backend hali ulangan emas");
-    }
-});
-
 $("#resultButton").addEventListener("click", () => {
     $("#resultModal").close();
-    if (state.activeStage < stages.length - 1) {
-        openStage(state.activeStage + 1);
-    } else {
+    if (state.silverCoins >= 100 && !state.certificateSent) {
+        openCertificateModal();
+        return;
+    }
+
+    const nextStage = state.activeStage + 1;
+    if (nextStage < stages.length && isStageUnlocked(nextStage) && !state.perfectStages.includes(nextStage)) {
+        openStage(nextStage);
+    } else if (!state.perfectStages.includes(state.activeStage)) {
         wordIndex = 0;
         stageInRunMistake = false;
         renderWord();
+    } else {
+        showToast("Keyingi bosqichni tanlang yoki so‘zlarni lug‘atdan takrorlang");
     }
 });
 
 $("#soundIcon").textContent = state.sound ? "🔊" : "🔇";
 renderAll();
 refreshMicrophoneList(false);
+if (state.silverCoins >= 100 && !state.certificateSent) {
+    setTimeout(openCertificateModal, 400);
+}
 
 if (navigator.mediaDevices?.addEventListener) {
     navigator.mediaDevices.addEventListener("devicechange", () => refreshMicrophoneList(false));
